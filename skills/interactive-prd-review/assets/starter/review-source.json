@@ -1,0 +1,208 @@
+{
+  "documentId": "review-starter",
+  "title": "交互式 PRD 评审",
+  "subtitle": "通用预约示例 · 页面、交互与规则放在一起",
+  "device": {
+    "width": 402,
+    "height": 874
+  },
+  "initialPage": "list",
+  "baselineLabel": "初版",
+  "fields": {
+    "page.list": "预约列表",
+    "page.form": "填写预约",
+    "page.success": "提交成功",
+    "state.default": "默认状态",
+    "state.empty": "空列表",
+    "state.error": "加载失败",
+    "ui.brand": "预约服务",
+    "ui.greeting": "留一点时间，做喜欢的事",
+    "ui.description": "选择一个项目，轻松安排下一次体验。",
+    "ui.activeTab": "可预约",
+    "ui.pastTab": "已结束",
+    "ui.cardTitle": "周末手作体验",
+    "ui.cardDescription": "在慢下来的午后，完成一件自己的作品。",
+    "ui.cardMeta": "本周六 · 下午场",
+    "ui.cta": "填写预约",
+    "ui.formTitle": "填写预约信息",
+    "ui.name": "你的名字",
+    "ui.namePlaceholder": "请输入名字",
+    "ui.note": "备注（选填）",
+    "ui.submit": "确认预约",
+    "ui.successTitle": "预约已提交",
+    "ui.successCopy": "可以返回列表，继续浏览其他项目。",
+    "ui.successBack": "返回列表",
+    "note.tabs.title": "列表分类",
+    "note.tabs.display": "列表分为**可预约／已结束**两个Tab，默认可预约。",
+    "note.tabs.interaction": "点击Tab切换对应内容；返回列表时保留原Tab和滚动位置。",
+    "note.active.title": "可预约Tab：项目卡片",
+    "note.active.display": "展示项目名称、简介、场次和预约入口；没有项目时显示空态。",
+    "note.active.interaction": "点击卡片或预约按钮进入填写页；返回保留原列表位置。",
+    "note.active.fallback": "加载失败时在列表内显示重试入口，点击后重新加载当前分类；空列表仍保留Tab切换。",
+    "note.active.ops": "可配置项目名称、简介、场次、卡面图片、展示顺序及上下架状态。",
+    "note.active.detail": "可预约与已结束分别展示对应项目，切换分类不发起预约。空列表显示空态；加载失败原位重试。点击项目进入填写页，返回时保留原Tab和滚动位置。",
+    "note.past.title": "已结束Tab：历史项目",
+    "note.past.display": "只显示已结束项目；本示例以空列表展示。",
+    "note.form.title": "预约信息与提交",
+    "note.form.display": "显示姓名、选填备注及确认按钮。",
+    "note.form.interaction": "姓名未填时按钮置灰；填好后手动点击确认。返回保留本次填写内容。",
+    "note.form.validation": "姓名仅有空格时视为未填；提交期间按钮不可重复点击。成功进入结果页；失败保留输入并提示重试。",
+    "note.success.title": "提交结果",
+    "note.success.display": "提交成功后显示结果说明和返回列表按钮。",
+    "note.success.interaction": "点击返回列表，回到本次填写前的原列表，不重复提交。"
+  },
+  "pages": [
+    {
+      "id": "list",
+      "module": "01 核心流程",
+      "titleKey": "page.list",
+      "states": [
+        {
+          "id": "default",
+          "labelKey": "state.default"
+        },
+        {
+          "id": "empty",
+          "labelKey": "state.empty"
+        },
+        {
+          "id": "error",
+          "labelKey": "state.error"
+        }
+      ],
+      "notes": [
+        {
+          "id": "list-tabs",
+          "titleKey": "note.tabs.title",
+          "selector": "[data-module='tabs']",
+          "side": "left",
+          "sections": [
+            {
+              "label": "展示",
+              "key": "note.tabs.display"
+            },
+            {
+              "label": "交互",
+              "key": "note.tabs.interaction"
+            }
+          ]
+        },
+        {
+          "id": "active-list",
+          "titleKey": "note.active.title",
+          "selector": "[data-module='list']",
+          "side": "right",
+          "contexts": [
+            "active"
+          ],
+          "sections": [
+            {
+              "label": "展示",
+              "key": "note.active.display"
+            },
+            {
+              "label": "交互",
+              "key": "note.active.interaction"
+            },
+            {
+              "label": "空态与失败规则",
+              "key": "note.active.fallback"
+            },
+            {
+              "label": "后台运营配置",
+              "key": "note.active.ops"
+            }
+          ],
+          "detailsKey": "note.active.detail",
+          "contextLabels": {
+            "active": "可预约",
+            "past": "已结束"
+          }
+        },
+        {
+          "id": "past-list",
+          "titleKey": "note.past.title",
+          "selector": "[data-module='list']",
+          "side": "right",
+          "contexts": [
+            "past"
+          ],
+          "sections": [
+            {
+              "label": "展示",
+              "key": "note.past.display"
+            }
+          ],
+          "contextLabels": {
+            "active": "可预约",
+            "past": "已结束"
+          }
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "module": "01 核心流程",
+      "titleKey": "page.form",
+      "states": [
+        {
+          "id": "default",
+          "labelKey": "state.default"
+        }
+      ],
+      "notes": [
+        {
+          "id": "form-fields",
+          "titleKey": "note.form.title",
+          "selector": "[data-module='form']",
+          "side": "right",
+          "sections": [
+            {
+              "label": "展示",
+              "key": "note.form.display"
+            },
+            {
+              "label": "交互",
+              "key": "note.form.interaction"
+            },
+            {
+              "label": "填写与提交规则",
+              "key": "note.form.validation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "module": "01 核心流程",
+      "titleKey": "page.success",
+      "states": [
+        {
+          "id": "default",
+          "labelKey": "state.default"
+        }
+      ],
+      "notes": [
+        {
+          "id": "form-result",
+          "titleKey": "note.success.title",
+          "selector": "[data-module='result']",
+          "side": "right",
+          "sections": [
+            {
+              "label": "展示",
+              "key": "note.success.display"
+            },
+            {
+              "label": "交互",
+              "key": "note.success.interaction"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "reviewNotice": "这是可替换的预约流程示例，提交仅演示本地状态；交付实际产品前请替换页面、规则和素材。"
+}
