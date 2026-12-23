@@ -18,15 +18,15 @@ function finishRecovery(){if(recovery.length)return;persist();try{for(const k of
 function notify(text){const el=$('#review-toast');el.textContent=text;el.hidden=false;clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.hidden=true,2400)}
 __REVIEW_MAP_SEARCH__
 function navigation(){
- renderDirectory();
+ renderDirectory();guideToolbar();
  document.body.classList.toggle('is-changes',viewChanges);
  $('#doc-title').textContent=source.title;document.title=source.title;$('#module-name').textContent=viewChanges?'版本与范围':pageDef().module;$('#page-title').innerHTML=viewChanges?'变更记录':t(pageDef().titleKey);$('#page-title').dataset.edit=viewChanges?'':pageDef().titleKey;
  $('#open-changes').classList.toggle('active',viewChanges);
  $('#states').innerHTML=viewChanges?'':pageDef().states.map(s=>`<button data-review-state="${esc(s.id)}" class="${route.state===s.id?'active':''}" data-edit="${esc(s.labelKey)}">${t(s.labelKey)}</button>`).join('');
 }
-function noteMarkup(note,index){return `<article class="callout" data-note="${esc(note.id)}" tabindex="0" role="group" aria-label="批注${index+1}：${esc(plain(value(note.titleKey)))}"><header><button class="note-number" data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">${index+1}</button><h2 data-edit="${esc(note.titleKey)}">${t(note.titleKey)}</h2><button data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">↗</button></header>${note.sections.map(s=>`<section class="note-section"><h3>${esc(s.label)}</h3><p data-edit="${esc(s.key)}">${t(s.key)}</p></section>`).join('')}${note.detailsKey?`<details><summary>展开完整规则</summary><p data-edit="${esc(note.detailsKey)}">${t(note.detailsKey)}</p></details>`:''}</article>`}
+function noteMarkup(note,index){return `<article class="callout" data-note="${esc(note.id)}" tabindex="0" role="group" aria-label="批注${index+1}：${esc(plain(value(note.titleKey)))}"><header><button class="note-number" data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">${index+1}</button><h2 data-edit="${esc(note.titleKey)}">${t(note.titleKey)}</h2><button data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">↗</button></header>${note.sections.map(s=>`<section class="note-section"><h3>${esc(s.label)}</h3><p data-edit="${esc(s.key)}">${t(s.key)}</p></section>`).join('')}${note.detailsKey?`<details><summary>展开完整规则</summary><p data-edit="${esc(note.detailsKey)}">${t(note.detailsKey)}</p></details>`:''}${guideNoteLink(note)}</article>`}
 function updateNotes(force=false){
- if(viewChanges)return;
+ if(viewChanges||isGuide())return;
  const notes=matchingNotes().filter(n=>anchorMeasure(n));
  const signature=route.page+'|'+route.state+'|'+route.context+'|'+notes.map(n=>n.id).join(',');if(!force&&signature===notesSignature){scheduleMap();return}notesSignature=signature;currentNotes=notes;
  const left=notes.filter(n=>n.side==='left'),right=notes.filter(n=>n.side!=='left');
@@ -35,17 +35,21 @@ function updateNotes(force=false){
  renderPins();syncSelection();
 }
 function renderPrototype(){
+ if(isGuide()){renderGuide();return}
  const renderer=renderers.get(route.page),scroll=route.scroll||0;
  $('#prototype').innerHTML=renderer?renderer():`<div class="app-empty">请为此页面补充原型。</div>`;$('#prototype').scrollTop=scroll;
  matchingNotes().forEach(n=>{const anchor=noteAnchor(n);if(anchor){anchor.dataset.reviewNumber=String(noteNumber(n));anchor.classList.add('review-module')}});
  requestAnimationFrame(()=>updateNotes(true));
 }
 function updateURL(){const url=new URL(location);url.searchParams.set('page',viewChanges?'changes':route.page);url.searchParams.set('state',route.state);history.replaceState(null,'',url)}
-function refresh({prototype=false}={}){navigation();if(viewChanges)renderChanges();else{if(prototype)renderPrototype();else updateNotes(true)}status()}
+function refresh({prototype=false}={}){navigation();if(viewChanges)renderChanges();else if(isGuide())renderGuide();else{if(prototype)renderPrototype();else updateNotes(true)}status()}
 function go(id,stateId='default',options={}){
  const def=source.pages.find(p=>p.id===id);if(!def){notify('目标页面不存在');return}activeNote='';searchTarget=null;
+ guideMatch=options.fieldKey||'';guideFocus=null;
+ if(id!==route.page||def.kind!=='guide'||viewChanges)guideOrigin=null;
+ if(def.kind==='guide'||isGuide())window.scrollTo(0,0);
  route.scroll=$('#prototype').scrollTop;
- if(!options.replace)stack.push(copy(route));
+ if(!options.replace&&!isGuide()&&def.kind!=='guide')stack.push(copy(route));
  viewChanges=false;$('#changes-view').hidden=true;$('#review-stage').hidden=false;
  route={page:id,state:def.states.some(s=>s.id===stateId)?stateId:def.states[0].id,context:options.context||def.initialContext||'active',scroll:0};
  renderPrototype();navigation();updateURL();
@@ -54,6 +58,7 @@ function back(){if(!stack.length)return go(source.initialPage,'default',{replace
 function root(id){const origin=[...stack].reverse().find(r=>r.page===id);stack=[];if(origin){route=origin;viewChanges=false;$('#changes-view').hidden=true;$('#review-stage').hidden=false;renderPrototype();navigation();updateURL()}else go(id,'default',{replace:true})}
 function setContext(context){activeNote='';searchTarget=null;route.context=context;route.scroll=$('#prototype').scrollTop;renderPrototype();updateNotes(true)}
 __REVIEW_CHANGES__
+__REVIEW_GUIDES__
 __REVIEW_EDITOR__
 function setEdit(key,text){const previous=pending[key],current=state.entries[key];pending[key]={key,value:text,baseRevision:previous?.baseRevision??selectedBaseRevision,id:client+'-'+Date.now()+'-'+Math.random(),at:Date.now()};if(current?.value===text)delete pending[key];persist();refresh({prototype:key.startsWith('ui.')});clearTimeout(editTimer);editTimer=setTimeout(flush,350)}
 function mergeRemote(remote){

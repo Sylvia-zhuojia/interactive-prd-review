@@ -4,9 +4,10 @@
 
 | 文件 | 用途 |
 |---|---|
-| `review-source.json` | 当前已定页面、状态、模块批注和已经批准的变更记录；`fields`为稳定文字键 |
+| `review-source.json` | 当前已定页面、状态、流程图、研发表、模块批注和已经批准的变更记录；`fields`为稳定文字键 |
 | `editor-state.json` | 用户修改的覆盖层，各字段独立revision，重新生成必须应用 |
 | `editor-history.jsonl` | 每次保存前后值，用于追溯恢复；新项目首次保存后生成 |
+| `review-guides.js` | 全宽规则页、流程图、表格、跳转、检索与下载，按[图表页接入](guide-pages.md)维护 |
 | `prototype.js` | 目标产品画面和交互，沿用稳定文字键与模块标识 |
 | `review.js`／`review-map-search.js`／`review-editor.js`／`review-changes.js`／`style.css`／`shell.html` | 通用评审壳、编辑、页面切换、批注关联与视觉 |
 | `build.py` | 合并源文件与覆盖层，把CSS、JS、图片内嵌成独立HTML |

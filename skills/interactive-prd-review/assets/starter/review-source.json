@@ -49,9 +49,277 @@
     "note.form.validation": "姓名仅有空格时视为未填；提交期间按钮不可重复点击。成功进入结果页；失败保留输入并提示重试。",
     "note.success.title": "提交结果",
     "note.success.display": "提交成功后显示结果说明和返回列表按钮。",
-    "note.success.interaction": "点击返回列表，回到本次填写前的原列表，不重复提交。"
+    "note.success.interaction": "点击返回列表，回到本次填写前的原列表，不重复提交。",
+    "guide.title": "流程图与研发表",
+    "guide.default.label": "预约提交",
+    "guide.default.heading": "从填写预约到提交成功",
+    "guide.default.node.enter": "进入填写页",
+    "guide.default.node.valid": "姓名有效吗？",
+    "guide.default.node.ready": "允许确认",
+    "guide.default.node.submit": "点击确认预约",
+    "guide.default.node.done": "提交成功",
+    "guide.default.node.empty": "确认按钮置灰",
+    "guide.default.line.valid_ready": "有效",
+    "guide.default.line.submit_done": "成功",
+    "guide.default.line.valid_empty": "空或纯空格",
+    "guide.default.line.empty_valid": "修改后再判断",
+    "guide.default.form.title": "表单状态与提交条件",
+    "guide.default.form.head.subject": "操作位置",
+    "guide.default.form.head.before": "前置条件",
+    "guide.default.form.head.action": "操作",
+    "guide.default.form.head.then": "预期结果",
+    "guide.default.form.blank.subject": "姓名输入框",
+    "guide.default.form.blank.before": "姓名为空或只有空格",
+    "guide.default.form.blank.action": "尝试提交",
+    "guide.default.form.blank.then": "确认按钮置灰，不发起提交。",
+    "guide.default.form.ready.subject": "确认预约",
+    "guide.default.form.ready.before": "已填写有效姓名",
+    "guide.default.form.ready.action": "点击确认",
+    "guide.default.form.ready.then": "提交期间禁用按钮，避免重复提交。",
+    "guide.default.form.return.subject": "提交成功页",
+    "guide.default.form.return.before": "已经提交成功",
+    "guide.default.form.return.action": "点击返回列表",
+    "guide.default.list.title": "列表边界情况",
+    "guide.default.list.head.state": "状态",
+    "guide.default.list.head.what": "展示",
+    "guide.default.list.head.action": "下一步操作",
+    "guide.default.list.empty.state": "空列表",
+    "guide.default.list.empty.what": "保留分类栏，显示空态。",
+    "guide.default.list.empty.action": "仍可切换分类。",
+    "guide.default.list.error.state": "加载失败",
+    "guide.default.list.error.what": "列表区域展示重试按钮。",
+    "guide.default.list.error.action": "点击重试，重新加载当前分类。"
   },
   "pages": [
+    {
+      "id": "guide",
+      "module": "01 核心流程",
+      "titleKey": "guide.title",
+      "kind": "guide",
+      "notes": [],
+      "states": [
+        {
+          "id": "default",
+          "labelKey": "guide.default.label",
+          "diagram": {
+            "titleKey": "guide.default.heading",
+            "nodes": [
+              {
+                "id": "enter",
+                "key": "guide.default.node.enter",
+                "x": 0,
+                "y": 0.5,
+                "kind": "start",
+                "target": {
+                  "pageId": "form",
+                  "stateId": "default",
+                  "noteId": "form-fields"
+                }
+              },
+              {
+                "id": "valid",
+                "key": "guide.default.node.valid",
+                "x": 1,
+                "y": 0.5,
+                "kind": "decision"
+              },
+              {
+                "id": "ready",
+                "key": "guide.default.node.ready",
+                "x": 2,
+                "y": 0,
+                "kind": "step",
+                "target": {
+                  "pageId": "form",
+                  "stateId": "default",
+                  "noteId": "form-fields"
+                }
+              },
+              {
+                "id": "submit",
+                "key": "guide.default.node.submit",
+                "x": 3,
+                "y": 0,
+                "kind": "step",
+                "target": {
+                  "pageId": "form",
+                  "stateId": "default",
+                  "noteId": "form-fields"
+                }
+              },
+              {
+                "id": "done",
+                "key": "guide.default.node.done",
+                "x": 4,
+                "y": 0,
+                "kind": "end",
+                "target": {
+                  "pageId": "success",
+                  "stateId": "default",
+                  "noteId": "form-result"
+                }
+              },
+              {
+                "id": "empty",
+                "key": "guide.default.node.empty",
+                "x": 2,
+                "y": 1,
+                "kind": "exception",
+                "target": {
+                  "pageId": "form",
+                  "stateId": "default",
+                  "noteId": "form-fields"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "from": "enter",
+                "to": "valid"
+              },
+              {
+                "from": "valid",
+                "to": "ready",
+                "labelKey": "guide.default.line.valid_ready"
+              },
+              {
+                "from": "ready",
+                "to": "submit"
+              },
+              {
+                "from": "submit",
+                "to": "done",
+                "labelKey": "guide.default.line.submit_done"
+              },
+              {
+                "from": "valid",
+                "to": "empty",
+                "labelKey": "guide.default.line.valid_empty"
+              },
+              {
+                "from": "empty",
+                "to": "valid",
+                "labelKey": "guide.default.line.empty_valid"
+              }
+            ]
+          },
+          "tables": [
+            {
+              "id": "form",
+              "titleKey": "guide.default.form.title",
+              "columns": [
+                {
+                  "id": "subject",
+                  "key": "guide.default.form.head.subject"
+                },
+                {
+                  "id": "before",
+                  "key": "guide.default.form.head.before"
+                },
+                {
+                  "id": "action",
+                  "key": "guide.default.form.head.action"
+                },
+                {
+                  "id": "then",
+                  "key": "guide.default.form.head.then"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "blank",
+                  "target": {
+                    "pageId": "form",
+                    "stateId": "default",
+                    "noteId": "form-fields"
+                  },
+                  "cells": [
+                    "guide.default.form.blank.subject",
+                    "guide.default.form.blank.before",
+                    "guide.default.form.blank.action",
+                    "guide.default.form.blank.then"
+                  ]
+                },
+                {
+                  "id": "ready",
+                  "target": {
+                    "pageId": "form",
+                    "stateId": "default",
+                    "noteId": "form-fields"
+                  },
+                  "cells": [
+                    "guide.default.form.ready.subject",
+                    "guide.default.form.ready.before",
+                    "guide.default.form.ready.action",
+                    "guide.default.form.ready.then"
+                  ]
+                },
+                {
+                  "id": "return",
+                  "target": {
+                    "pageId": "success",
+                    "stateId": "default",
+                    "noteId": "form-result"
+                  },
+                  "cells": [
+                    "guide.default.form.return.subject",
+                    "guide.default.form.return.before",
+                    "guide.default.form.return.action",
+                    "note.success.interaction"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "list",
+              "titleKey": "guide.default.list.title",
+              "columns": [
+                {
+                  "id": "state",
+                  "key": "guide.default.list.head.state"
+                },
+                {
+                  "id": "what",
+                  "key": "guide.default.list.head.what"
+                },
+                {
+                  "id": "action",
+                  "key": "guide.default.list.head.action"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "empty",
+                  "target": {
+                    "pageId": "list",
+                    "stateId": "empty",
+                    "noteId": "active-list"
+                  },
+                  "cells": [
+                    "guide.default.list.empty.state",
+                    "guide.default.list.empty.what",
+                    "guide.default.list.empty.action"
+                  ]
+                },
+                {
+                  "id": "error",
+                  "target": {
+                    "pageId": "list",
+                    "stateId": "error",
+                    "noteId": "active-list"
+                  },
+                  "cells": [
+                    "guide.default.list.error.state",
+                    "guide.default.list.error.what",
+                    "guide.default.list.error.action"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "list",
       "module": "01 核心流程",
@@ -117,6 +385,10 @@
           "contextLabels": {
             "active": "可预约",
             "past": "已结束"
+          },
+          "guide": {
+            "pageId": "guide",
+            "stateId": "default"
           }
         },
         {
@@ -169,7 +441,11 @@
               "label": "填写与提交规则",
               "key": "note.form.validation"
             }
-          ]
+          ],
+          "guide": {
+            "pageId": "guide",
+            "stateId": "default"
+          }
         }
       ]
     },
@@ -198,7 +474,11 @@
               "label": "交互",
               "key": "note.success.interaction"
             }
-          ]
+          ],
+          "guide": {
+            "pageId": "guide",
+            "stateId": "default"
+          }
         }
       ]
     }

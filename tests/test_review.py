@@ -81,6 +81,75 @@ class ReviewTests(unittest.TestCase):
                 with self.assertRaises(AssertionError):
                     self.build.validate(source, self.seed)
 
+    def test_guide_examples_and_documented_data(self):
+        source = copy.deepcopy(self.source)
+        guide = next(p for p in source['pages'] if p.get('kind') == 'guide')
+        self.assertEqual(len(guide['states']), 4)
+        self.assertEqual(sum(len(s['tables']) for s in guide['states']), 8)
+        self.assertEqual(sum('target' in n for s in guide['states']
+                             for n in s['diagram']['nodes']), 20)
+        self.assertEqual(sum('target' in row for s in guide['states']
+                             for t in s['tables'] for row in t['rows']), 22)
+        docs = (SKILL / 'references' / 'guide-pages.md').read_text(encoding='utf-8')
+        example = json.loads(docs.split('```json')[1].split('```')[0])
+        source = json.loads((SKILL / 'assets/starter/review-source.json').read_text(encoding='utf-8'))
+        source['fields'].update(example['fields'])
+        source['pages'].insert(0, example['page'])
+        seed = {'documentId': source['documentId'], 'entries': {}, 'revision': 0}
+        self.assertTrue(self.build.validate(source, seed))
+        for page in source['pages']:
+            for note in page['notes']:
+                note.pop('guide', None)
+        source['pages'] = [p for p in source['pages'] if p.get('kind') != 'guide']
+        self.assertTrue(self.build.validate(source, seed))
+
+    def test_inconsistent_guides_are_rejected(self):
+        for mutate in [
+            lambda s: s['diagram']['nodes'][0]['target'].update(pageId='absent'),
+            lambda s: s['diagram']['nodes'][0]['target'].update(noteId='absent'),
+            lambda s: s['diagram']['edges'][-1].pop('labelKey'),
+            lambda s: s['diagram']['edges'][0].update(to='absent'),
+            lambda s: s['tables'][0]['rows'][0]['cells'].pop(),
+            lambda s: s['tables'][0]['rows'][0]['target'].update(stateId='absent'),
+            lambda s: s['tables'][0]['rows'][0].update(id=s['tables'][0]['rows'][1]['id']),
+        ]:
+            source = copy.deepcopy(self.source)
+            mutate(source['pages'][0]['states'][0])
+            with self.assertRaises(AssertionError):
+                self.build.validate(source, self.seed)
+        state = copy.deepcopy(self.seed)
+        edges = self.source['pages'][0]['states'][0]['diagram']['edges']
+        key = edges[-1]['labelKey']
+        for invalid in [' ', '**' + self.source['fields'][edges[-2]['labelKey']] + '**']:
+            state['entries'][key] = {'value': invalid, 'revision': 1}
+            with self.assertRaises(AssertionError):
+                self.build.validate(self.source, state)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node.js is optional for SVG and Mermaid checks')
+    def test_diagram_exports_and_search_read_edited_fields(self):
+        script = """
+const assert = require('assert').strict;
+const source = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const $ = () => ({addEventListener() {}});
+const edits = {'guide.default.node.start': '点击 <步骤>', 'note.retry.0': '重试按钮状态'};
+const value = k => edits[k] ?? source.fields[k];
+const plain = s => s;
+const esc = s => s.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const matches = (s, words) => words.every(w => s.includes(w));
+const snippet = s => s;
+""" + (self.project / 'review-guides.js').read_text(encoding='utf-8') + """
+const guide = source.pages[0], d = guide.states[0].diagram;
+const svg = drawDiagram(d, true);
+assert.ok(svg.includes('点击 &lt;步骤&gt;'));
+assert.ok(!svg.includes('data-edit') && !svg.includes('data-guide-node'));
+const diagram = guideMermaid(d);
+assert.ok(diagram.startsWith('graph LR') && diagram.includes('点击 <步骤>'));
+assert.equal(searchGuides(guide,['点击 <步骤>'])[0].fieldKey, 'guide.default.node.start');
+assert.equal(searchGuides(guide,['重试按钮状态'])[0].stateId, 'retry');
+assert.equal(searchGuides(guide,['同一时刻只显示'])[0].stateId, 'default');
+"""
+        subprocess.run(['node', '-e', script], input=json.dumps(self.source), text=True, check=True)
+
     def test_rebuild_preserves_edits_and_escapes_embedded_data(self):
         target = Path(self.temp.name) / 'editing'
         shutil.copytree(self.project, target)

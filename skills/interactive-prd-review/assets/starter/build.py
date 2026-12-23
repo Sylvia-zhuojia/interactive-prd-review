@@ -92,7 +92,61 @@ def validate(source, state):
                     assert row['context'] in note['contexts'], '该分类没有这条批注'
             for key in ['typeKey','pageKey','summaryKey']:
                 assert row[key] in source['fields']
+    validate_guides(pages, merged(source, state)['fields'])
     return True
+
+
+def validate_guides(pages, fields):
+    def destination(target, guide=False):
+        if target is None:
+            return
+        assert target.get('pageId') in pages, '规则跳转的目标页面不存在'
+        page = pages[target['pageId']]
+        assert (page.get('kind') == 'guide') == guide, '规则页和原型页的跳转方向错误'
+        assert target['stateId'] in {s['id'] for s in page['states']}, '规则跳转状态不存在'
+        if target.get('noteId'):
+            note = next((n for n in page['notes'] if n['id'] == target['noteId']), None)
+            assert note and (not note.get('states') or target['stateId'] in note['states']), '目标状态下批注不存在'
+            if note.get('contexts') and 'context' in target:
+                assert target['context'] in note['contexts'], '批注分类不存在'
+
+    for page in pages.values():
+        for note in page['notes']:
+            destination(note.get('guide'), True)
+        if page.get('kind') != 'guide':
+            continue
+        assert not page['notes'] and page['states']
+        for state in page['states']:
+            d = state.get('diagram')
+            tables = state['tables']
+            assert d or tables, '规则页缺少可展示的图表'
+            if d:
+                nodes = d['nodes']
+                ids = {node['id'] for node in nodes}
+                assert d['titleKey'] in fields and len(nodes) == len(ids) > 0
+                assert len({(n['x'], n['y']) for n in nodes}) == len(ids), '节点位置重复'
+                for node in nodes:
+                    assert node['id'], '流程节点缺少 ID'
+                    assert node['kind'] in ('start', 'step', 'decision', 'end', 'exception')
+                    assert node['key'] in fields and node['x'] >= 0 and node['y'] >= 0
+                    destination(node.get('target'))
+                    if node['kind'] == 'decision':
+                        labels = [re.sub(r'\*\*|\[\[/?red\]\]', '', fields.get(e.get('labelKey'), '')).strip()
+                                  for e in d['edges'] if e['from'] == node['id']]
+                        assert all(labels) and len(set(labels)) == len(labels) >= 2, '判断须有明确且不同的分支'
+                for edge in d['edges']:
+                    assert edge['from'] in ids and edge['to'] in ids, '连线目标缺失'
+                    assert not edge.get('labelKey') or edge['labelKey'] in fields
+            assert len({t['id'] for t in tables}) == len(tables)
+            for table in tables:
+                assert table['titleKey'] in fields and table['columns'] and table['rows']
+                for group in ('columns', 'rows'):
+                    assert len({item['id'] for item in table[group]}) == len(table[group])
+                assert all(col['key'] in fields for col in table['columns'])
+                for row in table['rows']:
+                    assert len(row['cells']) == len(table['columns']), '表头和数据列数不一致'
+                    assert all(key in fields for key in row['cells'])
+                    destination(row.get('target'))
 
 
 def asset_url(relative):
@@ -120,7 +174,8 @@ def build():
     runtime = (ROOT/'review.js').read_text(encoding='utf-8')
     for placeholder, name in [('__REVIEW_MAP_SEARCH__','review-map-search.js'),
                               ('__REVIEW_CHANGES__','review-changes.js'),
-                              ('__REVIEW_EDITOR__','review-editor.js')]:
+                              ('__REVIEW_EDITOR__','review-editor.js'),
+                              ('__REVIEW_GUIDES__','review-guides.js')]:
         runtime = runtime.replace(placeholder, (ROOT/name).read_text(encoding='utf-8'))
     replacements = {'__STYLE__':css, '__SOURCE__':seed_json(config), '__STATE__':seed_json(state),
                     '__RUNTIME__':runtime, '__PROTOTYPE__':proto}

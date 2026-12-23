@@ -101,9 +101,1106 @@
     "change.reply.page": "群聊消息 → 引用回复",
     "change.reply.summary": "长按文字可以引用，点击回复下方的摘要定位原消息。",
     "state.chat.missing": "原消息失效",
-    "ui.missing": "未找到原消息"
+    "ui.missing": "未找到原消息",
+    "guide.title": "群聊流程与规则",
+    "guide.default.label": "引用回复",
+    "guide.default.heading": "引用回复后，如何找到原消息？",
+    "guide.default.node.start": "长按文字消息",
+    "guide.default.node.quote": "选择「引用」",
+    "guide.default.node.tap": "发送后点摘要",
+    "guide.default.node.check": "原消息还在吗？",
+    "guide.default.node.ok": "定位并高亮原消息",
+    "guide.default.node.gone": "提示未找到\n保留聊天位置",
+    "guide.default.line.check_ok": "在",
+    "guide.default.line.check_gone": "已失效",
+    "guide.default.states.title": "引用回复的状态与反馈",
+    "guide.default.states.head.when": "当前状态",
+    "guide.default.states.head.action": "用户操作",
+    "guide.default.states.head.ui": "界面反馈",
+    "guide.default.states.head.data": "保留的内容",
+    "guide.default.states.quote.when": "正在引用",
+    "guide.default.states.quote.action": "点击引用条右侧的 ×",
+    "guide.default.states.quote.ui": "移除引用条，可以继续输入或发送。",
+    "guide.default.states.quote.data": "保留输入框内的文字。",
+    "guide.default.states.found.when": "原消息存在",
+    "guide.default.states.found.action": "点击已发送的引用摘要",
+    "guide.default.states.found.ui": "滚到原消息，短暂高亮。",
+    "guide.default.states.found.data": "仍在当前群聊。",
+    "guide.default.states.missing.when": "原消息失效",
+    "guide.default.states.missing.action": "点击同一条摘要",
+    "guide.default.states.missing.ui": "提示「未找到原消息」，不跳转。",
+    "guide.default.states.missing.data": "聊天位置和未发送文字均不变。",
+    "guide.default.acceptance.title": "测试用例",
+    "guide.default.acceptance.head.case": "验收场景",
+    "guide.default.acceptance.head.given": "前置条件",
+    "guide.default.acceptance.head.when": "复现步骤",
+    "guide.default.acceptance.head.then": "验收结果",
+    "guide.default.acceptance.cross.case": "取消后发送",
+    "guide.default.acceptance.cross.given": "输入框已有「八点见」。",
+    "guide.default.acceptance.cross.when": "取消引用，再发送。",
+    "guide.default.acceptance.cross.then": "只发出文字，不附带引用。",
+    "guide.default.acceptance.twice.case": "连续点摘要",
+    "guide.default.acceptance.twice.given": "引用目标已经失效。",
+    "guide.default.acceptance.twice.when": "在输入框写「八点见」，连续点两次摘要。",
+    "guide.default.acceptance.twice.then": "同一时刻只显示一条提示。草稿仍在。",
+    "guide.retry.label": "发送与重试",
+    "guide.retry.heading": "发送失败后，用户可以怎么处理？",
+    "guide.retry.node.fail": "消息发送失败",
+    "guide.retry.node.open": "点击红色感叹号",
+    "guide.retry.node.ask": "确认重发吗？",
+    "guide.retry.node.re": "原位重发",
+    "guide.retry.node.ok": "成功，移除标记",
+    "guide.retry.node.stay": "保留失败标记",
+    "guide.retry.line.ask_re": "确认",
+    "guide.retry.line.ask_stay": "取消",
+    "guide.retry.line.stay_open": "再次点击",
+    "guide.retry.retry.title": "发送结果与重试规则",
+    "guide.retry.retry.head.state": "当前状态",
+    "guide.retry.retry.head.action": "触发条件",
+    "guide.retry.retry.head.ui": "用户看到什么",
+    "guide.retry.retry.head.next": "接下来能做什么",
+    "guide.retry.retry.blank.state": "没有有效文字",
+    "guide.retry.retry.blank.action": "输入为空或只有空格",
+    "guide.retry.retry.blank.ui": "不显示「发送」按钮。",
+    "guide.retry.retry.blank.next": "继续输入。",
+    "guide.retry.retry.fail.state": "发送失败",
+    "guide.retry.retry.fail.action": "消息未能发出",
+    "guide.retry.retry.fail.next": "点击感叹号，打开确认框。",
+    "guide.retry.retry.cancel.state": "取消重发",
+    "guide.retry.retry.cancel.action": "在确认框点「取消」",
+    "guide.retry.retry.cancel.ui": "保留原来的消息和失败标记。",
+    "guide.retry.retry.cancel.next": "仍可点感叹号重试。",
+    "guide.retry.retry.success.state": "重发成功",
+    "guide.retry.retry.success.action": "确认重新发送",
+    "guide.retry.retry.success.ui": "移除红色感叹号，原消息只显示一次。",
+    "guide.retry.retry.success.next": "继续在当前会话中发送。",
+    "guide.retry.sync.title": "发送后的页面联动",
+    "guide.retry.sync.head.event": "操作结果",
+    "guide.retry.sync.head.chat": "群聊页",
+    "guide.retry.sync.head.list": "会话列表",
+    "guide.retry.sync.head.check": "核对重点",
+    "guide.retry.sync.send.event": "发送成功",
+    "guide.retry.sync.send.chat": "输入框清空，新消息出现在底部。",
+    "guide.retry.sync.send.list": "返回后显示最新消息。",
+    "guide.retry.sync.send.check": "草稿标记已清除。",
+    "guide.retry.sync.cancel.event": "取消重试",
+    "guide.retry.sync.cancel.chat": "确认框关闭，原消息仍标为失败。",
+    "guide.retry.sync.cancel.list": "不新增一条已发送消息。",
+    "guide.retry.sync.cancel.check": "取消重试不等于删除消息。",
+    "guide.session.label": "会话与草稿",
+    "guide.session.heading": "从群聊返回，列表应该显示哪段文字？",
+    "guide.session.node.back": "返回会话列表",
+    "guide.session.node.test": "有未发文字吗？",
+    "guide.session.node.yes": "优先展示草稿",
+    "guide.session.node.no": "显示最新消息",
+    "guide.session.node.restore": "回到原群恢复输入",
+    "guide.session.node.empty": "不生成草稿",
+    "guide.session.line.test_yes": "有",
+    "guide.session.line.test_no": "无有效文字",
+    "guide.session.matrix.title": "各入口的展示与操作",
+    "guide.session.matrix.head.role": "进入位置",
+    "guide.session.matrix.head.show": "会话摘要",
+    "guide.session.matrix.head.draft": "能否读到这份草稿",
+    "guide.session.matrix.head.where": "点击后去向",
+    "guide.session.matrix.list.role": "会话列表",
+    "guide.session.matrix.list.show": "草稿优先于最新消息。",
+    "guide.session.matrix.list.draft": "显示当前群的草稿摘要。",
+    "guide.session.matrix.list.where": "点该行进入原群聊。",
+    "guide.session.matrix.group.role": "原群聊",
+    "guide.session.matrix.group.show": "消息区只显示已发送的内容。",
+    "guide.session.matrix.group.draft": "在输入框恢复草稿。",
+    "guide.session.matrix.group.where": "发送后清空输入框。",
+    "guide.session.matrix.other.role": "其他会话",
+    "guide.session.matrix.other.show": "展示该会话自己的消息。",
+    "guide.session.matrix.other.draft": "不可读到原群草稿。",
+    "guide.session.matrix.other.where": "返回后仍可进入原群编辑。",
+    "guide.session.read.title": "未读计数与清除时机",
+    "guide.session.read.head.action": "动作",
+    "guide.session.read.head.row": "单个会话",
+    "guide.session.read.head.total": "列表顶部与底栏",
+    "guide.session.read.head.other": "其他会话",
+    "guide.session.read.open.action": "进入有未读的会话",
+    "guide.session.read.open.row": "清除该会话的未读提示。",
+    "guide.session.read.open.total": "扣除该会话计入总数的未读量。",
+    "guide.session.read.open.other": "保持原有未读数。",
+    "guide.session.read.search.action": "仅搜索或浏览列表",
+    "guide.session.read.search.row": "不清除未读。",
+    "guide.session.read.search.total": "保持原总数。",
+    "guide.session.read.search.other": "保持原有未读数。",
+    "guide.records.label": "查找记录",
+    "guide.records.heading": "同一个词命中多条消息，点哪条就回到哪条",
+    "guide.records.node.enter": "打开聊天信息",
+    "guide.records.node.query": "输入关键词",
+    "guide.records.node.match": "有匹配消息吗？",
+    "guide.records.node.hit": "按时间倒序展示",
+    "guide.records.node.open": "定位所选消息",
+    "guide.records.node.none": "提示无匹配记录",
+    "guide.records.line.match_hit": "有",
+    "guide.records.line.match_none": "没有",
+    "guide.records.line.none_query": "修改关键词",
+    "guide.records.fields.title": "搜索范围与展示字段",
+    "guide.records.fields.head.field": "内容",
+    "guide.records.fields.head.scope": "参与搜索的范围",
+    "guide.records.fields.head.display": "展示方式",
+    "guide.records.fields.head.case": "核对方法",
+    "guide.records.fields.text.field": "消息正文",
+    "guide.records.fields.text.scope": "当前群的文字消息。",
+    "guide.records.fields.text.display": "显示发送者、时间和正文，命中词标绿。",
+    "guide.records.fields.text.case": "输入「点」，对照两条原消息。",
+    "guide.records.fields.quote.field": "引用摘要",
+    "guide.records.fields.quote.scope": "不单独参与匹配。",
+    "guide.records.fields.quote.display": "原消息在结果中只计一次。",
+    "guide.records.fields.quote.case": "搜索「集合」，不重复展示摘要。",
+    "guide.records.fields.empty.field": "无结果",
+    "guide.records.fields.empty.scope": "当前群没有匹配项。",
+    "guide.records.fields.empty.display": "提示未找到相关聊天记录。",
+    "guide.records.fields.empty.case": "改搜「集合」后恢复结果。",
+    "guide.records.navigation.title": "入口与返回路径",
+    "guide.records.navigation.head.from": "入口",
+    "guide.records.navigation.head.action": "用户操作",
+    "guide.records.navigation.head.destination": "落点",
+    "guide.records.navigation.head.expected": "保留或更新",
+    "guide.records.navigation.cancel.from": "查找聊天记录",
+    "guide.records.navigation.cancel.action": "点击「取消」",
+    "guide.records.navigation.cancel.destination": "聊天信息",
+    "guide.records.navigation.cancel.expected": "不改变群设置。",
+    "guide.records.navigation.jump.from": "结果列表",
+    "guide.records.navigation.jump.action": "点其中一条",
+    "guide.records.navigation.jump.destination": "当前群聊",
+    "guide.records.navigation.jump.expected": "定位到所点消息并高亮。",
+    "guide.records.navigation.close.from": "聊天信息",
+    "guide.records.navigation.close.action": "点击左上角返回",
+    "guide.records.navigation.close.destination": "当前群聊",
+    "guide.records.navigation.close.expected": "回到原群，保留未发送文字。"
   },
   "pages": [
+    {
+      "id": "guide",
+      "module": "01  消息",
+      "titleKey": "guide.title",
+      "kind": "guide",
+      "notes": [],
+      "states": [
+        {
+          "id": "default",
+          "labelKey": "guide.default.label",
+          "diagram": {
+            "titleKey": "guide.default.heading",
+            "nodes": [
+              {
+                "id": "start",
+                "key": "guide.default.node.start",
+                "x": 0,
+                "y": 0.5,
+                "kind": "start",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "default",
+                  "noteId": "reply"
+                }
+              },
+              {
+                "id": "quote",
+                "key": "guide.default.node.quote",
+                "x": 1,
+                "y": 0.5,
+                "kind": "step",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "quote",
+                  "noteId": "reply"
+                }
+              },
+              {
+                "id": "tap",
+                "key": "guide.default.node.tap",
+                "x": 2,
+                "y": 0.5,
+                "kind": "step",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "default",
+                  "noteId": "reply"
+                }
+              },
+              {
+                "id": "check",
+                "key": "guide.default.node.check",
+                "x": 3,
+                "y": 0.5,
+                "kind": "decision"
+              },
+              {
+                "id": "ok",
+                "key": "guide.default.node.ok",
+                "x": 4,
+                "y": 0,
+                "kind": "end",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "default",
+                  "noteId": "reply"
+                }
+              },
+              {
+                "id": "gone",
+                "key": "guide.default.node.gone",
+                "x": 4,
+                "y": 1,
+                "kind": "exception",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "missing",
+                  "noteId": "reply"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "from": "start",
+                "to": "quote"
+              },
+              {
+                "from": "quote",
+                "to": "tap"
+              },
+              {
+                "from": "tap",
+                "to": "check"
+              },
+              {
+                "from": "check",
+                "to": "ok",
+                "labelKey": "guide.default.line.check_ok"
+              },
+              {
+                "from": "check",
+                "to": "gone",
+                "labelKey": "guide.default.line.check_gone"
+              }
+            ]
+          },
+          "tables": [
+            {
+              "id": "states",
+              "titleKey": "guide.default.states.title",
+              "columns": [
+                {
+                  "id": "when",
+                  "key": "guide.default.states.head.when"
+                },
+                {
+                  "id": "action",
+                  "key": "guide.default.states.head.action"
+                },
+                {
+                  "id": "ui",
+                  "key": "guide.default.states.head.ui"
+                },
+                {
+                  "id": "data",
+                  "key": "guide.default.states.head.data"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "quote",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "quote",
+                    "noteId": "reply"
+                  },
+                  "cells": [
+                    "guide.default.states.quote.when",
+                    "guide.default.states.quote.action",
+                    "guide.default.states.quote.ui",
+                    "guide.default.states.quote.data"
+                  ]
+                },
+                {
+                  "id": "found",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "default",
+                    "noteId": "reply"
+                  },
+                  "cells": [
+                    "guide.default.states.found.when",
+                    "guide.default.states.found.action",
+                    "guide.default.states.found.ui",
+                    "guide.default.states.found.data"
+                  ]
+                },
+                {
+                  "id": "missing",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "missing",
+                    "noteId": "reply"
+                  },
+                  "cells": [
+                    "guide.default.states.missing.when",
+                    "guide.default.states.missing.action",
+                    "guide.default.states.missing.ui",
+                    "guide.default.states.missing.data"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "acceptance",
+              "titleKey": "guide.default.acceptance.title",
+              "columns": [
+                {
+                  "id": "case",
+                  "key": "guide.default.acceptance.head.case"
+                },
+                {
+                  "id": "given",
+                  "key": "guide.default.acceptance.head.given"
+                },
+                {
+                  "id": "when",
+                  "key": "guide.default.acceptance.head.when"
+                },
+                {
+                  "id": "then",
+                  "key": "guide.default.acceptance.head.then"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "cross",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "quote",
+                    "noteId": "reply"
+                  },
+                  "cells": [
+                    "guide.default.acceptance.cross.case",
+                    "guide.default.acceptance.cross.given",
+                    "guide.default.acceptance.cross.when",
+                    "guide.default.acceptance.cross.then"
+                  ]
+                },
+                {
+                  "id": "twice",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "missing",
+                    "noteId": "reply"
+                  },
+                  "cells": [
+                    "guide.default.acceptance.twice.case",
+                    "guide.default.acceptance.twice.given",
+                    "guide.default.acceptance.twice.when",
+                    "guide.default.acceptance.twice.then"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "labelKey": "guide.retry.label",
+          "diagram": {
+            "titleKey": "guide.retry.heading",
+            "nodes": [
+              {
+                "id": "fail",
+                "key": "guide.retry.node.fail",
+                "x": 0,
+                "y": 0.5,
+                "kind": "start",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "failed",
+                  "noteId": "retry"
+                }
+              },
+              {
+                "id": "open",
+                "key": "guide.retry.node.open",
+                "x": 1,
+                "y": 0.5,
+                "kind": "step",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "failed",
+                  "noteId": "retry"
+                }
+              },
+              {
+                "id": "ask",
+                "key": "guide.retry.node.ask",
+                "x": 2,
+                "y": 0.5,
+                "kind": "decision"
+              },
+              {
+                "id": "re",
+                "key": "guide.retry.node.re",
+                "x": 3,
+                "y": 0,
+                "kind": "step",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "failed",
+                  "noteId": "retry"
+                }
+              },
+              {
+                "id": "ok",
+                "key": "guide.retry.node.ok",
+                "x": 4,
+                "y": 0,
+                "kind": "end",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "failed",
+                  "noteId": "retry"
+                }
+              },
+              {
+                "id": "stay",
+                "key": "guide.retry.node.stay",
+                "x": 3,
+                "y": 1,
+                "kind": "exception",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "failed",
+                  "noteId": "retry"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "from": "fail",
+                "to": "open"
+              },
+              {
+                "from": "open",
+                "to": "ask"
+              },
+              {
+                "from": "ask",
+                "to": "re",
+                "labelKey": "guide.retry.line.ask_re"
+              },
+              {
+                "from": "ask",
+                "to": "stay",
+                "labelKey": "guide.retry.line.ask_stay"
+              },
+              {
+                "from": "re",
+                "to": "ok"
+              },
+              {
+                "from": "stay",
+                "to": "open",
+                "labelKey": "guide.retry.line.stay_open"
+              }
+            ]
+          },
+          "tables": [
+            {
+              "id": "retry",
+              "titleKey": "guide.retry.retry.title",
+              "columns": [
+                {
+                  "id": "state",
+                  "key": "guide.retry.retry.head.state"
+                },
+                {
+                  "id": "action",
+                  "key": "guide.retry.retry.head.action"
+                },
+                {
+                  "id": "ui",
+                  "key": "guide.retry.retry.head.ui"
+                },
+                {
+                  "id": "next",
+                  "key": "guide.retry.retry.head.next"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "blank",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "default",
+                    "noteId": "composer"
+                  },
+                  "cells": [
+                    "guide.retry.retry.blank.state",
+                    "guide.retry.retry.blank.action",
+                    "guide.retry.retry.blank.ui",
+                    "guide.retry.retry.blank.next"
+                  ]
+                },
+                {
+                  "id": "fail",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "failed",
+                    "noteId": "retry"
+                  },
+                  "cells": [
+                    "guide.retry.retry.fail.state",
+                    "guide.retry.retry.fail.action",
+                    "note.retry.0",
+                    "guide.retry.retry.fail.next"
+                  ]
+                },
+                {
+                  "id": "cancel",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "failed",
+                    "noteId": "retry"
+                  },
+                  "cells": [
+                    "guide.retry.retry.cancel.state",
+                    "guide.retry.retry.cancel.action",
+                    "guide.retry.retry.cancel.ui",
+                    "guide.retry.retry.cancel.next"
+                  ]
+                },
+                {
+                  "id": "success",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "failed",
+                    "noteId": "retry"
+                  },
+                  "cells": [
+                    "guide.retry.retry.success.state",
+                    "guide.retry.retry.success.action",
+                    "guide.retry.retry.success.ui",
+                    "guide.retry.retry.success.next"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sync",
+              "titleKey": "guide.retry.sync.title",
+              "columns": [
+                {
+                  "id": "event",
+                  "key": "guide.retry.sync.head.event"
+                },
+                {
+                  "id": "chat",
+                  "key": "guide.retry.sync.head.chat"
+                },
+                {
+                  "id": "list",
+                  "key": "guide.retry.sync.head.list"
+                },
+                {
+                  "id": "check",
+                  "key": "guide.retry.sync.head.check"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "send",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "default",
+                    "noteId": "composer"
+                  },
+                  "cells": [
+                    "guide.retry.sync.send.event",
+                    "guide.retry.sync.send.chat",
+                    "guide.retry.sync.send.list",
+                    "guide.retry.sync.send.check"
+                  ]
+                },
+                {
+                  "id": "cancel",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "failed",
+                    "noteId": "retry"
+                  },
+                  "cells": [
+                    "guide.retry.sync.cancel.event",
+                    "guide.retry.sync.cancel.chat",
+                    "guide.retry.sync.cancel.list",
+                    "guide.retry.sync.cancel.check"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "session",
+          "labelKey": "guide.session.label",
+          "diagram": {
+            "titleKey": "guide.session.heading",
+            "nodes": [
+              {
+                "id": "back",
+                "key": "guide.session.node.back",
+                "x": 0,
+                "y": 0.5,
+                "kind": "start",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "default",
+                  "noteId": "composer"
+                }
+              },
+              {
+                "id": "test",
+                "key": "guide.session.node.test",
+                "x": 1,
+                "y": 0.5,
+                "kind": "decision"
+              },
+              {
+                "id": "yes",
+                "key": "guide.session.node.yes",
+                "x": 2,
+                "y": 0,
+                "kind": "step",
+                "target": {
+                  "pageId": "list",
+                  "stateId": "draft",
+                  "noteId": "summary"
+                }
+              },
+              {
+                "id": "no",
+                "key": "guide.session.node.no",
+                "x": 2,
+                "y": 1,
+                "kind": "step",
+                "target": {
+                  "pageId": "list",
+                  "stateId": "default",
+                  "noteId": "summary"
+                }
+              },
+              {
+                "id": "restore",
+                "key": "guide.session.node.restore",
+                "x": 3,
+                "y": 0,
+                "kind": "end",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "default",
+                  "noteId": "composer"
+                }
+              },
+              {
+                "id": "empty",
+                "key": "guide.session.node.empty",
+                "x": 3,
+                "y": 1,
+                "kind": "end",
+                "target": {
+                  "pageId": "list",
+                  "stateId": "default",
+                  "noteId": "summary"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "from": "back",
+                "to": "test"
+              },
+              {
+                "from": "test",
+                "to": "yes",
+                "labelKey": "guide.session.line.test_yes"
+              },
+              {
+                "from": "test",
+                "to": "no",
+                "labelKey": "guide.session.line.test_no"
+              },
+              {
+                "from": "yes",
+                "to": "restore"
+              },
+              {
+                "from": "no",
+                "to": "empty"
+              }
+            ]
+          },
+          "tables": [
+            {
+              "id": "matrix",
+              "titleKey": "guide.session.matrix.title",
+              "columns": [
+                {
+                  "id": "role",
+                  "key": "guide.session.matrix.head.role"
+                },
+                {
+                  "id": "show",
+                  "key": "guide.session.matrix.head.show"
+                },
+                {
+                  "id": "draft",
+                  "key": "guide.session.matrix.head.draft"
+                },
+                {
+                  "id": "where",
+                  "key": "guide.session.matrix.head.where"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "list",
+                  "target": {
+                    "pageId": "list",
+                    "stateId": "draft",
+                    "noteId": "summary"
+                  },
+                  "cells": [
+                    "guide.session.matrix.list.role",
+                    "guide.session.matrix.list.show",
+                    "guide.session.matrix.list.draft",
+                    "guide.session.matrix.list.where"
+                  ]
+                },
+                {
+                  "id": "group",
+                  "target": {
+                    "pageId": "chat",
+                    "stateId": "default",
+                    "noteId": "composer"
+                  },
+                  "cells": [
+                    "guide.session.matrix.group.role",
+                    "guide.session.matrix.group.show",
+                    "guide.session.matrix.group.draft",
+                    "guide.session.matrix.group.where"
+                  ]
+                },
+                {
+                  "id": "other",
+                  "target": {
+                    "pageId": "list",
+                    "stateId": "default",
+                    "noteId": "unread"
+                  },
+                  "cells": [
+                    "guide.session.matrix.other.role",
+                    "guide.session.matrix.other.show",
+                    "guide.session.matrix.other.draft",
+                    "guide.session.matrix.other.where"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "read",
+              "titleKey": "guide.session.read.title",
+              "columns": [
+                {
+                  "id": "action",
+                  "key": "guide.session.read.head.action"
+                },
+                {
+                  "id": "row",
+                  "key": "guide.session.read.head.row"
+                },
+                {
+                  "id": "total",
+                  "key": "guide.session.read.head.total"
+                },
+                {
+                  "id": "other",
+                  "key": "guide.session.read.head.other"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "open",
+                  "target": {
+                    "pageId": "list",
+                    "stateId": "default",
+                    "noteId": "unread"
+                  },
+                  "cells": [
+                    "guide.session.read.open.action",
+                    "guide.session.read.open.row",
+                    "guide.session.read.open.total",
+                    "guide.session.read.open.other"
+                  ]
+                },
+                {
+                  "id": "search",
+                  "target": {
+                    "pageId": "list",
+                    "stateId": "default",
+                    "noteId": "find"
+                  },
+                  "cells": [
+                    "guide.session.read.search.action",
+                    "guide.session.read.search.row",
+                    "guide.session.read.search.total",
+                    "guide.session.read.search.other"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "records",
+          "labelKey": "guide.records.label",
+          "diagram": {
+            "titleKey": "guide.records.heading",
+            "nodes": [
+              {
+                "id": "enter",
+                "key": "guide.records.node.enter",
+                "x": 0,
+                "y": 0.5,
+                "kind": "start",
+                "target": {
+                  "pageId": "info",
+                  "stateId": "default",
+                  "noteId": "lookup"
+                }
+              },
+              {
+                "id": "query",
+                "key": "guide.records.node.query",
+                "x": 1,
+                "y": 0.5,
+                "kind": "step",
+                "target": {
+                  "pageId": "search",
+                  "stateId": "default",
+                  "noteId": "scope"
+                }
+              },
+              {
+                "id": "match",
+                "key": "guide.records.node.match",
+                "x": 2,
+                "y": 0.5,
+                "kind": "decision"
+              },
+              {
+                "id": "hit",
+                "key": "guide.records.node.hit",
+                "x": 3,
+                "y": 0,
+                "kind": "step",
+                "target": {
+                  "pageId": "search",
+                  "stateId": "default",
+                  "noteId": "results"
+                }
+              },
+              {
+                "id": "open",
+                "key": "guide.records.node.open",
+                "x": 4,
+                "y": 0,
+                "kind": "end",
+                "target": {
+                  "pageId": "chat",
+                  "stateId": "default",
+                  "noteId": "reply"
+                }
+              },
+              {
+                "id": "none",
+                "key": "guide.records.node.none",
+                "x": 3,
+                "y": 1,
+                "kind": "exception",
+                "target": {
+                  "pageId": "search",
+                  "stateId": "empty",
+                  "noteId": "scope"
+                }
+              }
+            ],
+            "edges": [
+              {
+                "from": "enter",
+                "to": "query"
+              },
+              {
+                "from": "query",
+                "to": "match"
+              },
+              {
+                "from": "match",
+                "to": "hit",
+                "labelKey": "guide.records.line.match_hit"
+              },
+              {
+                "from": "hit",
+                "to": "open"
+              },
+              {
+                "from": "match",
+                "to": "none",
+                "labelKey": "guide.records.line.match_none"
+              },
+              {
+                "from": "none",
+                "to": "query",
+                "labelKey": "guide.records.line.none_query"
+              }
+            ]
+          },
+          "tables": [
+            {
+              "id": "fields",
+              "titleKey": "guide.records.fields.title",
+              "columns": [
+                {
+                  "id": "field",
+                  "key": "guide.records.fields.head.field"
+                },
+                {
+                  "id": "scope",
+                  "key": "guide.records.fields.head.scope"
+                },
+                {
+                  "id": "display",
+                  "key": "guide.records.fields.head.display"
+                },
+                {
+                  "id": "case",
+                  "key": "guide.records.fields.head.case"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "text",
+                  "target": {
+                    "pageId": "search",
+                    "stateId": "default",
+                    "noteId": "results"
+                  },
+                  "cells": [
+                    "guide.records.fields.text.field",
+                    "guide.records.fields.text.scope",
+                    "guide.records.fields.text.display",
+                    "guide.records.fields.text.case"
+                  ]
+                },
+                {
+                  "id": "quote",
+                  "target": {
+                    "pageId": "search",
+                    "stateId": "default",
+                    "noteId": "results"
+                  },
+                  "cells": [
+                    "guide.records.fields.quote.field",
+                    "guide.records.fields.quote.scope",
+                    "guide.records.fields.quote.display",
+                    "guide.records.fields.quote.case"
+                  ]
+                },
+                {
+                  "id": "empty",
+                  "target": {
+                    "pageId": "search",
+                    "stateId": "empty",
+                    "noteId": "scope"
+                  },
+                  "cells": [
+                    "guide.records.fields.empty.field",
+                    "guide.records.fields.empty.scope",
+                    "guide.records.fields.empty.display",
+                    "guide.records.fields.empty.case"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "navigation",
+              "titleKey": "guide.records.navigation.title",
+              "columns": [
+                {
+                  "id": "from",
+                  "key": "guide.records.navigation.head.from"
+                },
+                {
+                  "id": "action",
+                  "key": "guide.records.navigation.head.action"
+                },
+                {
+                  "id": "destination",
+                  "key": "guide.records.navigation.head.destination"
+                },
+                {
+                  "id": "expected",
+                  "key": "guide.records.navigation.head.expected"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "cancel",
+                  "target": {
+                    "pageId": "search",
+                    "stateId": "default",
+                    "noteId": "scope"
+                  },
+                  "cells": [
+                    "guide.records.navigation.cancel.from",
+                    "guide.records.navigation.cancel.action",
+                    "guide.records.navigation.cancel.destination",
+                    "guide.records.navigation.cancel.expected"
+                  ]
+                },
+                {
+                  "id": "jump",
+                  "target": {
+                    "pageId": "search",
+                    "stateId": "default",
+                    "noteId": "results"
+                  },
+                  "cells": [
+                    "guide.records.navigation.jump.from",
+                    "guide.records.navigation.jump.action",
+                    "guide.records.navigation.jump.destination",
+                    "guide.records.navigation.jump.expected"
+                  ]
+                },
+                {
+                  "id": "close",
+                  "target": {
+                    "pageId": "info",
+                    "stateId": "default",
+                    "noteId": "lookup"
+                  },
+                  "cells": [
+                    "guide.records.navigation.close.from",
+                    "guide.records.navigation.close.action",
+                    "guide.records.navigation.close.destination",
+                    "guide.records.navigation.close.expected"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "list",
       "module": "01  消息",
@@ -133,7 +1230,11 @@
               "label": "交互",
               "key": "note.find.1"
             }
-          ]
+          ],
+          "guide": {
+            "pageId": "guide",
+            "stateId": "session"
+          }
         },
         {
           "id": "summary",
@@ -150,7 +1251,11 @@
               "key": "note.summary.1"
             }
           ],
-          "detailsKey": "note.summary.detail"
+          "detailsKey": "note.summary.detail",
+          "guide": {
+            "pageId": "guide",
+            "stateId": "session"
+          }
         },
         {
           "id": "unread",
@@ -166,7 +1271,11 @@
               "label": "清除",
               "key": "note.unread.1"
             }
-          ]
+          ],
+          "guide": {
+            "pageId": "guide",
+            "stateId": "session"
+          }
         }
       ]
     },
@@ -240,7 +1349,11 @@
               "key": "note.reply.1"
             }
           ],
-          "detailsKey": "note.reply.detail"
+          "detailsKey": "note.reply.detail",
+          "guide": {
+            "pageId": "guide",
+            "stateId": "default"
+          }
         },
         {
           "id": "composer",
@@ -262,7 +1375,11 @@
               "key": "note.composer.1"
             }
           ],
-          "detailsKey": "note.composer.detail"
+          "detailsKey": "note.composer.detail",
+          "guide": {
+            "pageId": "guide",
+            "stateId": "retry"
+          }
         },
         {
           "id": "retry",
@@ -282,7 +1399,11 @@
               "key": "note.retry.1"
             }
           ],
-          "detailsKey": "note.retry.detail"
+          "detailsKey": "note.retry.detail",
+          "guide": {
+            "pageId": "guide",
+            "stateId": "retry"
+          }
         }
       ]
     },
@@ -319,7 +1440,11 @@
               "label": "交互",
               "key": "note.lookup.0"
             }
-          ]
+          ],
+          "guide": {
+            "pageId": "guide",
+            "stateId": "records"
+          }
         },
         {
           "id": "prefs",
@@ -368,7 +1493,11 @@
               "label": "无结果",
               "key": "note.scope.1"
             }
-          ]
+          ],
+          "guide": {
+            "pageId": "guide",
+            "stateId": "records"
+          }
         },
         {
           "id": "results",
@@ -388,7 +1517,11 @@
               "key": "note.results.1"
             }
           ],
-          "detailsKey": "note.results.detail"
+          "detailsKey": "note.results.detail",
+          "guide": {
+            "pageId": "guide",
+            "stateId": "records"
+          }
         }
       ]
     }

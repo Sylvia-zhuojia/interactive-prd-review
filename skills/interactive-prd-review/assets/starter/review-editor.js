@@ -51,6 +51,12 @@ function showEditor(target){
     syncSelection();
     subject = '批注 ' + card.querySelector('.note-number').textContent + ' · ' + card.querySelector('h2').textContent;
     label = target.closest('.note-section')?.querySelector('h3')?.textContent || (target.closest('details')?'完整规则':'批注标题');
+  }else if(target.closest('[data-guide-block]')){
+    const section=target.closest('[data-guide-block]');
+    subject=guideText(section.dataset.guideBlock);
+    const cell=target.closest('td,th');
+    label=cell?section.querySelectorAll('thead th')[cell.cellIndex].textContent:
+          target.closest('svg')?'流程节点或分支':'标题';
   }else if(row){
     const version = row.closest('.change-version');
     path = '变更记录 / ' + version.querySelector('h2').firstChild.textContent;
@@ -72,7 +78,7 @@ function showEditor(target){
   requestAnimationFrame(()=>{
     if(panel.hidden)return;
     layoutMap();
-    if(row)target.scrollIntoView({block:'nearest',inline:'nearest'});
+    if(row||target.closest('#guide-view'))target.scrollIntoView({block:'nearest',inline:'nearest'});
     else {
       revealHorizontal(card || target.closest('#prototype'));
       if(card && innerWidth>=780)target.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -92,6 +98,18 @@ function handleEditingClick(e){
 }
 function saveEditor(){
   if(panel.hidden)return;
+  if(hasDraft() && isGuide()){
+    const d=guideState().diagram;
+    for(const n of d?.nodes||[]){
+      if(n.kind!=='decision')continue;
+      const keys=d.edges.filter(e=>e.from===n.id).map(e=>e.labelKey);
+      if(!keys.includes(selectedKey))continue;
+      const labels=keys.map(k=>plain(k===selectedKey?input.value:value(k)).trim());
+      if(labels.includes('')||new Set(labels).size!==keys.length){
+        warnEditor('同一个判断的每条分支都要写明条件，且不能重复。');return;
+      }
+    }
+  }
   if(hasDraft())setEdit(selectedKey,input.value);
   closeEditor();
 }

@@ -91,6 +91,44 @@ html.has-editor #toggle-edit{color:var(--editor-color);background:var(--accent)}
  .editor-body{padding:18px 17px}
  #editor-value{font-size:16px}
 }
+/* The guide sits in the review workspace, outside the product viewport. */
+body.is-guide :is(.mobile-switch,#review-canvas){display:none!important}
+#guide-view{max-width:1220px;margin:0 auto;--guide-ink:var(--jade,var(--accent-ink))}
+#back-to-guide,.guide-link,.guide-caption button,.guide-target{color:var(--jade,var(--accent-ink));font-weight:600;padding:0}
+#back-to-guide{margin:12px 0 0;font-size:13px}
+.guide-link{display:block;font-size:12px;margin-top:12px}
+.guide-link span{margin-left:4px}
+.guide-caption,.guide-box>header,.guide-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.guide-caption{margin:-4px 0 16px;color:#697680;font-size:13px}
+.guide-box{overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#fff;margin-bottom:19px}
+.guide-box>header{justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--line)}
+.guide-box h2{font-size:16px;font-weight:650;margin:0}
+.guide-box small{color:#71818a}
+.guide-tools{gap:8px}
+.guide-tools button{border:1px solid var(--line);font-size:12px;color:#354653;border-radius:7px;padding:5px 12px}
+.guide-tools button:hover{color:var(--guide-ink);background:var(--canvas)}
+.guide-caption button:hover,.guide-target:hover,#back-to-guide:hover,.guide-link:hover{text-decoration:underline;text-underline-offset:4px}
+.guide-scroll{overflow:auto;max-height:65vh;scrollbar-width:thin}
+.guide-graphic svg{display:block;width:100%;height:auto;min-width:920px}
+.guide-graphic.guide-large svg{width:143%;min-width:1350px}
+.guide-graphic [data-guide-node]{cursor:pointer}
+.guide-graphic [data-guide-node]:is(:hover,:focus-visible)>g{stroke:var(--guide-ink);stroke-width:2.5px}
+.guide-box table{border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0;width:100%;font-size:14px;line-height:1.7}
+.guide-box table :is(td,th){text-align:left;font-weight:400;color:var(--ink);background:#fff;vertical-align:middle;white-space:normal;overflow-wrap:anywhere;padding:13px 20px;border:none;border-bottom:1px solid var(--line);width:auto}
+.guide-box thead th{position:sticky;top:0;z-index:2;background:#f5f7f8;font-weight:600;font-size:13px;color:#50616e}
+.guide-box th:first-child{position:sticky;left:0;width:18%;z-index:1;font-weight:600}
+.guide-box thead th:first-child{z-index:3}
+.guide-box tbody tr:last-child>*{border-bottom:0}
+.guide-box tbody tr:hover>*{background:#f6faf8}
+.guide-box .guide-target{display:block;text-align:left;font-size:14px}
+.guide-box table tr.guide-match>*,.guide-box .guide-match{background:#fffae2}
+@media(max-width:779px){
+ .guide-box>header,.guide-box table :is(td,th){padding:12px 13px}
+ .guide-box h2{font-size:15px}
+ .guide-box table{font-size:13px}
+ .guide-box th:first-child{width:126px;border-right:1px solid var(--line)}
+ .guide-caption{font-size:12px}
+}
 
 /* Review workspace */
 :root{--canvas:#f4f6f8;--ink:#18232c;--muted:#77828b;--line:#e3e8eb;--accent:#e2f6ec;--accent-ink:#08734d;--red:#d84740;--jade:#00835b}
@@ -233,7 +271,7 @@ dialog textarea{background:#f7f9fa}dialog::backdrop{background:#17242f55}
 </style></head>
 <body>
 <aside class="sidebar"><div class="sidebar-brand"><span class="brand-mark">P</span><div><b id="doc-title"></b><small>INTERACTIVE REVIEW</small></div></div><button class="change-entry" id="open-changes">变更记录 <span>↗</span></button><div class="review-search-box"><label for="review-search">搜索页面与规则</label><div><input id="review-search" type="search" placeholder="页面／批注关键词" autocomplete="off"><button id="search-clear" aria-label="清空搜索" hidden>×</button></div><p id="search-count" role="status" hidden></p></div><nav id="navigation" aria-label="页面目录"></nav><p class="sidebar-hint">界面编号与同号批注对应<br>点击两端互相定位</p></aside>
-<div class="workspace"><header class="toolbar"><div><small id="module-name"></small><h1 id="page-title"></h1></div><div class="toolbar-actions"><span id="save-status" role="status">本机暂存</span><button id="toggle-edit">编辑模式</button><button id="export-html">导出HTML</button></div></header><div class="states" id="states"></div><div class="mobile-switch"><button data-review-view="prototype" class="active">交互原型</button><button data-review-view="notes">模块批注</button></div><div id="review-canvas" class="review-canvas"><main id="review-stage" class="review-stage"><svg id="review-wires" class="review-wires" aria-hidden="true"></svg><div id="review-pins" class="review-pins" aria-label="界面区域编号"></div><div id="notes-left" class="notes notes-left"></div><section class="device-column"><div class="device"><div class="device-scroll" id="prototype" aria-label="交互原型"></div></div><p id="review-notice" class="review-notice"></p></section><div id="notes-right" class="notes notes-right"></div></main></div><main id="changes-view" hidden></main></div>
+<div class="workspace"><header class="toolbar"><div><small id="module-name"></small><h1 id="page-title"></h1></div><div class="toolbar-actions"><span id="save-status" role="status">本机暂存</span><button id="toggle-edit">编辑模式</button><button id="export-html">导出HTML</button></div></header><button id="back-to-guide" hidden>← 返回流程与规则</button><div class="states" id="states"></div><div class="mobile-switch"><button data-review-view="prototype" class="active">交互原型</button><button data-review-view="notes">模块批注</button></div><div id="review-canvas" class="review-canvas"><main id="review-stage" class="review-stage"><svg id="review-wires" class="review-wires" aria-hidden="true"></svg><div id="review-pins" class="review-pins" aria-label="界面区域编号"></div><div id="notes-left" class="notes notes-left"></div><section class="device-column"><div class="device"><div class="device-scroll" id="prototype" aria-label="交互原型"></div></div><p id="review-notice" class="review-notice"></p></section><div id="notes-right" class="notes notes-right"></div></main></div><main id="guide-view" hidden></main><main id="changes-view" hidden></main></div>
 <aside id="editor-panel" aria-labelledby="editor-title" hidden>
   <header><h2 id="editor-title">编辑内容</h2><button id="editor-close" type="button" aria-label="关闭编辑侧栏">×</button></header>
   <div class="editor-body">
@@ -254,7 +292,7 @@ dialog textarea{background:#f7f9fa}dialog::backdrop{background:#17242f55}
 </aside>
 <dialog id="conflict-dialog"><h2>这处内容有新修改</h2><p>选择要保留的版本，其他字段不会受影响。</p><div class="conflict-columns"><section><b>本次修改</b><pre id="conflict-local"></pre></section><section><b>文件中的修改</b><pre id="conflict-remote"></pre></section></div><div class="dialog-actions"><button id="keep-remote">保留文件版本</button><button id="keep-local" class="primary">保留本次修改</button></div></dialog>
 <div id="review-toast" role="status" hidden></div>
-<script id="review-source" type="application/json">{"documentId": "wechat-chat-fiction-demo-11", "title": "微信 · 聊天体验", "subtitle": "群聊交互评审", "device": {"width": 402, "height": 824}, "reviewNotice": "非官方交互示例 · 人物与对话均为虚构", "initialPage": "chat", "baselineLabel": "第二版", "fields": {"ui.group": "周末去看海", "ui.msg1": "周六去这儿看海，怎么样？", "ui.msg3": "好呀！几点集合？", "ui.msg4": "早上 8 点，老地方见！", "ui.msg5": "我带咖啡，谁要冰的？☕️", "ui.search": "查找聊天记录", "ui.mute": "消息免打扰", "ui.pin": "置顶聊天", "ui.send": "发送", "ui.retry": "重新发送", "ui.cancel": "取消", "ui.quote": "引用", "ui.title": "微信", "ui.listSearch": "搜索", "ui.members": "聊天信息", "page.list": "会话列表", "state.list.default": "会话列表", "state.list.draft": "有草稿", "note.find.title": "搜索会话", "note.find.0": "默认展示搜索框，点击后可输入群名或昵称。", "note.find.1": "清空关键词恢复全部会话。点搜索结果进入对应聊天。", "note.summary.title": "群聊摘要", "note.summary.0": "通常显示最新消息。[[red]]有未发送的文字时，优先显示红色「草稿」标记和草稿内容。[[/red]]", "note.summary.1": "点击整行打开群聊，恢复输入框中的草稿。", "note.summary.detail": "只输入空格不生成草稿。发送成功或主动清空后，恢复最后一条消息摘要。", "note.unread.title": "未读提醒", "note.unread.0": "未读数字显示在头像右上角。列表顶部和底栏显示未静音会话的未读总数。", "note.unread.1": "进入对应聊天后清除该会话未读。搜索和浏览列表不清除。", "page.chat": "群聊消息", "state.chat.default": "日常聊天", "state.chat.quote": "引用回复", "state.chat.failed": "发送失败", "note.title.title": "群聊标题", "note.title.0": "居中显示群名和群成员数。", "note.title.1": "点击左上角返回会话列表。点击右上角「···」进入聊天信息。", "note.picture.title": "图片消息", "note.picture.0": "缩略图按原图比例展示，头像旁显示发送者的群昵称。", "note.picture.1": "点击图片放大查看。再次点击关闭，回到原来的聊天位置。", "note.reply.title": "引用回复", "note.reply.0": "长按文字消息，选择「引用」。电脑端也可点击鼠标右键。", "note.reply.1": "[[red]]发送后，回复下方显示原消息的发送者和摘要。点击摘要定位原消息。[[/red]]", "note.reply.detail": "取消引用后保留已输入的文字，可以直接发送。若原消息已不存在，点击摘要提示「未找到原消息」。聊天位置和输入内容不变。", "note.composer.title": "消息输入框", "note.composer.0": "仅有空格时不显示发送按钮。输入有效文字后，点击「发送」或按回车发送。", "note.composer.1": "[[red]]带着未发送的文字返回时，将草稿保留在当前会话。[[/red]]", "note.composer.detail": "切换到其他会话不能带出这份草稿。发送后清空输入框，消息出现在聊天底部。", "note.retry.title": "发送失败", "note.retry.0": "发送失败的消息保留在原位，气泡左侧显示红色感叹号。", "note.retry.1": "[[red]]点击感叹号，确认重新发送。成功后移除失败标记，同一条消息只显示一次。[[/red]]", "note.retry.detail": "点「取消」后，原消息和失败标记都保留。可以再次点击感叹号重试。", "page.info": "聊天信息", "state.info.default": "群聊设置", "note.members.title": "群成员", "note.members.0": "成员头像下方显示群昵称。顶部人数与聊天页保持一致。", "note.lookup.title": "查找聊天记录", "note.lookup.0": "点击后进入当前群的聊天记录搜索页。取消搜索返回聊天信息。", "note.prefs.title": "消息与排序", "note.prefs.0": "开启后，列表中的群名旁显示静音图标。", "note.prefs.1": "开启后，该群移到列表顶部，背景变灰。关闭后恢复普通排序。", "page.search": "查找聊天记录", "state.search.default": "搜索结果", "state.search.empty": "无搜索结果", "note.scope.title": "查找范围", "note.scope.0": "只搜索当前群的文字消息。清空关键词后收起结果。", "note.scope.1": "没有匹配消息时显示搜索词和无结果提示。", "note.results.title": "命中消息", "note.results.0": "匹配的消息按时间从新到旧排列，关键词用绿色标出。", "note.results.1": "[[red]]点击结果回到群聊，滚动至命中消息并短暂高亮。[[/red]]", "note.results.detail": "多条消息包含同一个词时，按点击的那一条定位。引用摘要不作为独立消息参与搜索。", "change.img.type": "新增", "change.img.page": "群聊消息 → 图片", "change.img.summary": "点击图片放大，再点一次回到原来的聊天位置。", "change.prefs.type": "新增", "change.prefs.page": "聊天信息 → 群聊设置", "change.prefs.summary": "可单独设置消息免打扰和置顶聊天。", "change.scope.type": "变更", "change.scope.page": "查找聊天记录 → 结果列表", "change.scope.summary": "仅查当前群，按消息时间从新到旧展示。", "change.jump.type": "变更", "change.jump.page": "查找聊天记录 → 消息定位", "change.jump.summary": "点击搜索结果，回到群聊并高亮对应消息。", "change.retry.type": "变更", "change.retry.page": "群聊消息 → 发送失败", "change.retry.summary": "点击红色感叹号，确认后原位重发，避免重复显示。", "change.draft.type": "新增", "change.draft.page": "会话列表 → 草稿", "change.draft.summary": "返回列表时优先显示草稿，重新进入会话后恢复输入。", "change.reply.type": "新增", "change.reply.page": "群聊消息 → 引用回复", "change.reply.summary": "长按文字可以引用，点击回复下方的摘要定位原消息。", "state.chat.missing": "原消息失效", "ui.missing": "未找到原消息"}, "pages": [{"id": "list", "module": "01  消息", "titleKey": "page.list", "states": [{"id": "default", "labelKey": "state.list.default"}, {"id": "draft", "labelKey": "state.list.draft"}], "notes": [{"id": "find", "titleKey": "note.find.title", "selector": ".wx-list-search", "side": "left", "sections": [{"label": "展示", "key": "note.find.0"}, {"label": "交互", "key": "note.find.1"}]}, {"id": "summary", "titleKey": "note.summary.title", "selector": "[data-thread=\"0\"]", "side": "right", "sections": [{"label": "展示", "key": "note.summary.0"}, {"label": "进入群聊", "key": "note.summary.1"}], "detailsKey": "note.summary.detail"}, {"id": "unread", "titleKey": "note.unread.title", "selector": "[data-thread=\"1\"]", "side": "left", "sections": [{"label": "计数", "key": "note.unread.0"}, {"label": "清除", "key": "note.unread.1"}]}]}, {"id": "chat", "module": "01  消息", "titleKey": "page.chat", "states": [{"id": "default", "labelKey": "state.chat.default"}, {"id": "quote", "labelKey": "state.chat.quote"}, {"id": "failed", "labelKey": "state.chat.failed"}, {"id": "missing", "labelKey": "state.chat.missing"}], "notes": [{"id": "title", "titleKey": "note.title.title", "selector": ".wx-head", "side": "left", "sections": [{"label": "展示", "key": "note.title.0"}, {"label": "交互", "key": "note.title.1"}]}, {"id": "picture", "titleKey": "note.picture.title", "selector": ".wx-photo-row", "side": "right", "sections": [{"label": "展示", "key": "note.picture.0"}, {"label": "交互", "key": "note.picture.1"}]}, {"id": "reply", "titleKey": "note.reply.title", "selector": "[data-anchor=\"quote\"]", "side": "left", "sections": [{"label": "触发", "key": "note.reply.0"}, {"label": "展示", "key": "note.reply.1"}], "detailsKey": "note.reply.detail"}, {"id": "composer", "titleKey": "note.composer.title", "selector": ".wx-compose", "side": "right", "states": ["default", "quote", "missing"], "sections": [{"label": "发送", "key": "note.composer.0"}, {"label": "返回", "key": "note.composer.1"}], "detailsKey": "note.composer.detail"}, {"id": "retry", "titleKey": "note.retry.title", "selector": ".wx-retry-wrap", "side": "right", "states": ["failed"], "sections": [{"label": "展示", "key": "note.retry.0"}, {"label": "重试", "key": "note.retry.1"}], "detailsKey": "note.retry.detail"}]}, {"id": "info", "module": "02  群聊设置", "titleKey": "page.info", "states": [{"id": "default", "labelKey": "state.info.default"}], "notes": [{"id": "members", "titleKey": "note.members.title", "selector": ".wx-members", "side": "left", "sections": [{"label": "展示", "key": "note.members.0"}]}, {"id": "lookup", "titleKey": "note.lookup.title", "selector": "[data-act=\"records\"]", "side": "right", "sections": [{"label": "交互", "key": "note.lookup.0"}]}, {"id": "prefs", "titleKey": "note.prefs.title", "selector": ".wx-preferences", "side": "left", "sections": [{"label": "免打扰", "key": "note.prefs.0"}, {"label": "置顶", "key": "note.prefs.1"}]}]}, {"id": "search", "module": "02  群聊设置", "titleKey": "page.search", "states": [{"id": "default", "labelKey": "state.search.default"}, {"id": "empty", "labelKey": "state.search.empty"}], "notes": [{"id": "scope", "titleKey": "note.scope.title", "selector": ".wx-query", "side": "left", "sections": [{"label": "范围", "key": "note.scope.0"}, {"label": "无结果", "key": "note.scope.1"}]}, {"id": "results", "titleKey": "note.results.title", "selector": ".wx-results", "side": "right", "states": ["default"], "sections": [{"label": "排序", "key": "note.results.0"}, {"label": "交互", "key": "note.results.1"}], "detailsKey": "note.results.detail"}]}], "changes": [{"id": "v1", "title": "第一版", "date": "2025-04-01", "approved": true, "rows": []}, {"id": "v2", "title": "第二版", "date": "2025-04-08", "approved": true, "rows": [{"id": "img", "pageId": "chat", "noteId": "picture", "stateId": "default", "typeKey": "change.img.type", "pageKey": "change.img.page", "summaryKey": "change.img.summary"}, {"id": "prefs", "pageId": "info", "noteId": "prefs", "stateId": "default", "typeKey": "change.prefs.type", "pageKey": "change.prefs.page", "summaryKey": "change.prefs.summary"}, {"id": "scope", "pageId": "search", "noteId": "scope", "stateId": "default", "typeKey": "change.scope.type", "pageKey": "change.scope.page", "summaryKey": "change.scope.summary"}]}, {"id": "v3", "title": "第三版", "date": "2025-04-15", "approved": true, "rows": [{"id": "jump", "pageId": "search", "noteId": "results", "stateId": "default", "typeKey": "change.jump.type", "pageKey": "change.jump.page", "summaryKey": "change.jump.summary"}, {"id": "retry", "pageId": "chat", "noteId": "retry", "stateId": "failed", "typeKey": "change.retry.type", "pageKey": "change.retry.page", "summaryKey": "change.retry.summary"}, {"id": "draft", "pageId": "list", "noteId": "summary", "stateId": "draft", "typeKey": "change.draft.type", "pageKey": "change.draft.page", "summaryKey": "change.draft.summary"}, {"id": "reply", "pageId": "chat", "noteId": "reply", "stateId": "quote", "typeKey": "change.reply.type", "pageKey": "change.reply.page", "summaryKey": "change.reply.summary"}]}]}</script><script id="editor-seed" type="application/json">{"documentId": "wechat-chat-fiction-demo-11", "revision": 0, "entries": {}}</script>
+<script id="review-source" type="application/json">{"documentId": "wechat-chat-fiction-demo-11", "title": "微信 · 聊天体验", "subtitle": "群聊交互评审", "device": {"width": 402, "height": 824}, "reviewNotice": "非官方交互示例 · 人物与对话均为虚构", "initialPage": "chat", "baselineLabel": "第二版", "fields": {"ui.group": "周末去看海", "ui.msg1": "周六去这儿看海，怎么样？", "ui.msg3": "好呀！几点集合？", "ui.msg4": "早上 8 点，老地方见！", "ui.msg5": "我带咖啡，谁要冰的？☕️", "ui.search": "查找聊天记录", "ui.mute": "消息免打扰", "ui.pin": "置顶聊天", "ui.send": "发送", "ui.retry": "重新发送", "ui.cancel": "取消", "ui.quote": "引用", "ui.title": "微信", "ui.listSearch": "搜索", "ui.members": "聊天信息", "page.list": "会话列表", "state.list.default": "会话列表", "state.list.draft": "有草稿", "note.find.title": "搜索会话", "note.find.0": "默认展示搜索框，点击后可输入群名或昵称。", "note.find.1": "清空关键词恢复全部会话。点搜索结果进入对应聊天。", "note.summary.title": "群聊摘要", "note.summary.0": "通常显示最新消息。[[red]]有未发送的文字时，优先显示红色「草稿」标记和草稿内容。[[/red]]", "note.summary.1": "点击整行打开群聊，恢复输入框中的草稿。", "note.summary.detail": "只输入空格不生成草稿。发送成功或主动清空后，恢复最后一条消息摘要。", "note.unread.title": "未读提醒", "note.unread.0": "未读数字显示在头像右上角。列表顶部和底栏显示未静音会话的未读总数。", "note.unread.1": "进入对应聊天后清除该会话未读。搜索和浏览列表不清除。", "page.chat": "群聊消息", "state.chat.default": "日常聊天", "state.chat.quote": "引用回复", "state.chat.failed": "发送失败", "note.title.title": "群聊标题", "note.title.0": "居中显示群名和群成员数。", "note.title.1": "点击左上角返回会话列表。点击右上角「···」进入聊天信息。", "note.picture.title": "图片消息", "note.picture.0": "缩略图按原图比例展示，头像旁显示发送者的群昵称。", "note.picture.1": "点击图片放大查看。再次点击关闭，回到原来的聊天位置。", "note.reply.title": "引用回复", "note.reply.0": "长按文字消息，选择「引用」。电脑端也可点击鼠标右键。", "note.reply.1": "[[red]]发送后，回复下方显示原消息的发送者和摘要。点击摘要定位原消息。[[/red]]", "note.reply.detail": "取消引用后保留已输入的文字，可以直接发送。若原消息已不存在，点击摘要提示「未找到原消息」。聊天位置和输入内容不变。", "note.composer.title": "消息输入框", "note.composer.0": "仅有空格时不显示发送按钮。输入有效文字后，点击「发送」或按回车发送。", "note.composer.1": "[[red]]带着未发送的文字返回时，将草稿保留在当前会话。[[/red]]", "note.composer.detail": "切换到其他会话不能带出这份草稿。发送后清空输入框，消息出现在聊天底部。", "note.retry.title": "发送失败", "note.retry.0": "发送失败的消息保留在原位，气泡左侧显示红色感叹号。", "note.retry.1": "[[red]]点击感叹号，确认重新发送。成功后移除失败标记，同一条消息只显示一次。[[/red]]", "note.retry.detail": "点「取消」后，原消息和失败标记都保留。可以再次点击感叹号重试。", "page.info": "聊天信息", "state.info.default": "群聊设置", "note.members.title": "群成员", "note.members.0": "成员头像下方显示群昵称。顶部人数与聊天页保持一致。", "note.lookup.title": "查找聊天记录", "note.lookup.0": "点击后进入当前群的聊天记录搜索页。取消搜索返回聊天信息。", "note.prefs.title": "消息与排序", "note.prefs.0": "开启后，列表中的群名旁显示静音图标。", "note.prefs.1": "开启后，该群移到列表顶部，背景变灰。关闭后恢复普通排序。", "page.search": "查找聊天记录", "state.search.default": "搜索结果", "state.search.empty": "无搜索结果", "note.scope.title": "查找范围", "note.scope.0": "只搜索当前群的文字消息。清空关键词后收起结果。", "note.scope.1": "没有匹配消息时显示搜索词和无结果提示。", "note.results.title": "命中消息", "note.results.0": "匹配的消息按时间从新到旧排列，关键词用绿色标出。", "note.results.1": "[[red]]点击结果回到群聊，滚动至命中消息并短暂高亮。[[/red]]", "note.results.detail": "多条消息包含同一个词时，按点击的那一条定位。引用摘要不作为独立消息参与搜索。", "change.img.type": "新增", "change.img.page": "群聊消息 → 图片", "change.img.summary": "点击图片放大，再点一次回到原来的聊天位置。", "change.prefs.type": "新增", "change.prefs.page": "聊天信息 → 群聊设置", "change.prefs.summary": "可单独设置消息免打扰和置顶聊天。", "change.scope.type": "变更", "change.scope.page": "查找聊天记录 → 结果列表", "change.scope.summary": "仅查当前群，按消息时间从新到旧展示。", "change.jump.type": "变更", "change.jump.page": "查找聊天记录 → 消息定位", "change.jump.summary": "点击搜索结果，回到群聊并高亮对应消息。", "change.retry.type": "变更", "change.retry.page": "群聊消息 → 发送失败", "change.retry.summary": "点击红色感叹号，确认后原位重发，避免重复显示。", "change.draft.type": "新增", "change.draft.page": "会话列表 → 草稿", "change.draft.summary": "返回列表时优先显示草稿，重新进入会话后恢复输入。", "change.reply.type": "新增", "change.reply.page": "群聊消息 → 引用回复", "change.reply.summary": "长按文字可以引用，点击回复下方的摘要定位原消息。", "state.chat.missing": "原消息失效", "ui.missing": "未找到原消息", "guide.title": "群聊流程与规则", "guide.default.label": "引用回复", "guide.default.heading": "引用回复后，如何找到原消息？", "guide.default.node.start": "长按文字消息", "guide.default.node.quote": "选择「引用」", "guide.default.node.tap": "发送后点摘要", "guide.default.node.check": "原消息还在吗？", "guide.default.node.ok": "定位并高亮原消息", "guide.default.node.gone": "提示未找到\n保留聊天位置", "guide.default.line.check_ok": "在", "guide.default.line.check_gone": "已失效", "guide.default.states.title": "引用回复的状态与反馈", "guide.default.states.head.when": "当前状态", "guide.default.states.head.action": "用户操作", "guide.default.states.head.ui": "界面反馈", "guide.default.states.head.data": "保留的内容", "guide.default.states.quote.when": "正在引用", "guide.default.states.quote.action": "点击引用条右侧的 ×", "guide.default.states.quote.ui": "移除引用条，可以继续输入或发送。", "guide.default.states.quote.data": "保留输入框内的文字。", "guide.default.states.found.when": "原消息存在", "guide.default.states.found.action": "点击已发送的引用摘要", "guide.default.states.found.ui": "滚到原消息，短暂高亮。", "guide.default.states.found.data": "仍在当前群聊。", "guide.default.states.missing.when": "原消息失效", "guide.default.states.missing.action": "点击同一条摘要", "guide.default.states.missing.ui": "提示「未找到原消息」，不跳转。", "guide.default.states.missing.data": "聊天位置和未发送文字均不变。", "guide.default.acceptance.title": "测试用例", "guide.default.acceptance.head.case": "验收场景", "guide.default.acceptance.head.given": "前置条件", "guide.default.acceptance.head.when": "复现步骤", "guide.default.acceptance.head.then": "验收结果", "guide.default.acceptance.cross.case": "取消后发送", "guide.default.acceptance.cross.given": "输入框已有「八点见」。", "guide.default.acceptance.cross.when": "取消引用，再发送。", "guide.default.acceptance.cross.then": "只发出文字，不附带引用。", "guide.default.acceptance.twice.case": "连续点摘要", "guide.default.acceptance.twice.given": "引用目标已经失效。", "guide.default.acceptance.twice.when": "在输入框写「八点见」，连续点两次摘要。", "guide.default.acceptance.twice.then": "同一时刻只显示一条提示。草稿仍在。", "guide.retry.label": "发送与重试", "guide.retry.heading": "发送失败后，用户可以怎么处理？", "guide.retry.node.fail": "消息发送失败", "guide.retry.node.open": "点击红色感叹号", "guide.retry.node.ask": "确认重发吗？", "guide.retry.node.re": "原位重发", "guide.retry.node.ok": "成功，移除标记", "guide.retry.node.stay": "保留失败标记", "guide.retry.line.ask_re": "确认", "guide.retry.line.ask_stay": "取消", "guide.retry.line.stay_open": "再次点击", "guide.retry.retry.title": "发送结果与重试规则", "guide.retry.retry.head.state": "当前状态", "guide.retry.retry.head.action": "触发条件", "guide.retry.retry.head.ui": "用户看到什么", "guide.retry.retry.head.next": "接下来能做什么", "guide.retry.retry.blank.state": "没有有效文字", "guide.retry.retry.blank.action": "输入为空或只有空格", "guide.retry.retry.blank.ui": "不显示「发送」按钮。", "guide.retry.retry.blank.next": "继续输入。", "guide.retry.retry.fail.state": "发送失败", "guide.retry.retry.fail.action": "消息未能发出", "guide.retry.retry.fail.next": "点击感叹号，打开确认框。", "guide.retry.retry.cancel.state": "取消重发", "guide.retry.retry.cancel.action": "在确认框点「取消」", "guide.retry.retry.cancel.ui": "保留原来的消息和失败标记。", "guide.retry.retry.cancel.next": "仍可点感叹号重试。", "guide.retry.retry.success.state": "重发成功", "guide.retry.retry.success.action": "确认重新发送", "guide.retry.retry.success.ui": "移除红色感叹号，原消息只显示一次。", "guide.retry.retry.success.next": "继续在当前会话中发送。", "guide.retry.sync.title": "发送后的页面联动", "guide.retry.sync.head.event": "操作结果", "guide.retry.sync.head.chat": "群聊页", "guide.retry.sync.head.list": "会话列表", "guide.retry.sync.head.check": "核对重点", "guide.retry.sync.send.event": "发送成功", "guide.retry.sync.send.chat": "输入框清空，新消息出现在底部。", "guide.retry.sync.send.list": "返回后显示最新消息。", "guide.retry.sync.send.check": "草稿标记已清除。", "guide.retry.sync.cancel.event": "取消重试", "guide.retry.sync.cancel.chat": "确认框关闭，原消息仍标为失败。", "guide.retry.sync.cancel.list": "不新增一条已发送消息。", "guide.retry.sync.cancel.check": "取消重试不等于删除消息。", "guide.session.label": "会话与草稿", "guide.session.heading": "从群聊返回，列表应该显示哪段文字？", "guide.session.node.back": "返回会话列表", "guide.session.node.test": "有未发文字吗？", "guide.session.node.yes": "优先展示草稿", "guide.session.node.no": "显示最新消息", "guide.session.node.restore": "回到原群恢复输入", "guide.session.node.empty": "不生成草稿", "guide.session.line.test_yes": "有", "guide.session.line.test_no": "无有效文字", "guide.session.matrix.title": "各入口的展示与操作", "guide.session.matrix.head.role": "进入位置", "guide.session.matrix.head.show": "会话摘要", "guide.session.matrix.head.draft": "能否读到这份草稿", "guide.session.matrix.head.where": "点击后去向", "guide.session.matrix.list.role": "会话列表", "guide.session.matrix.list.show": "草稿优先于最新消息。", "guide.session.matrix.list.draft": "显示当前群的草稿摘要。", "guide.session.matrix.list.where": "点该行进入原群聊。", "guide.session.matrix.group.role": "原群聊", "guide.session.matrix.group.show": "消息区只显示已发送的内容。", "guide.session.matrix.group.draft": "在输入框恢复草稿。", "guide.session.matrix.group.where": "发送后清空输入框。", "guide.session.matrix.other.role": "其他会话", "guide.session.matrix.other.show": "展示该会话自己的消息。", "guide.session.matrix.other.draft": "不可读到原群草稿。", "guide.session.matrix.other.where": "返回后仍可进入原群编辑。", "guide.session.read.title": "未读计数与清除时机", "guide.session.read.head.action": "动作", "guide.session.read.head.row": "单个会话", "guide.session.read.head.total": "列表顶部与底栏", "guide.session.read.head.other": "其他会话", "guide.session.read.open.action": "进入有未读的会话", "guide.session.read.open.row": "清除该会话的未读提示。", "guide.session.read.open.total": "扣除该会话计入总数的未读量。", "guide.session.read.open.other": "保持原有未读数。", "guide.session.read.search.action": "仅搜索或浏览列表", "guide.session.read.search.row": "不清除未读。", "guide.session.read.search.total": "保持原总数。", "guide.session.read.search.other": "保持原有未读数。", "guide.records.label": "查找记录", "guide.records.heading": "同一个词命中多条消息，点哪条就回到哪条", "guide.records.node.enter": "打开聊天信息", "guide.records.node.query": "输入关键词", "guide.records.node.match": "有匹配消息吗？", "guide.records.node.hit": "按时间倒序展示", "guide.records.node.open": "定位所选消息", "guide.records.node.none": "提示无匹配记录", "guide.records.line.match_hit": "有", "guide.records.line.match_none": "没有", "guide.records.line.none_query": "修改关键词", "guide.records.fields.title": "搜索范围与展示字段", "guide.records.fields.head.field": "内容", "guide.records.fields.head.scope": "参与搜索的范围", "guide.records.fields.head.display": "展示方式", "guide.records.fields.head.case": "核对方法", "guide.records.fields.text.field": "消息正文", "guide.records.fields.text.scope": "当前群的文字消息。", "guide.records.fields.text.display": "显示发送者、时间和正文，命中词标绿。", "guide.records.fields.text.case": "输入「点」，对照两条原消息。", "guide.records.fields.quote.field": "引用摘要", "guide.records.fields.quote.scope": "不单独参与匹配。", "guide.records.fields.quote.display": "原消息在结果中只计一次。", "guide.records.fields.quote.case": "搜索「集合」，不重复展示摘要。", "guide.records.fields.empty.field": "无结果", "guide.records.fields.empty.scope": "当前群没有匹配项。", "guide.records.fields.empty.display": "提示未找到相关聊天记录。", "guide.records.fields.empty.case": "改搜「集合」后恢复结果。", "guide.records.navigation.title": "入口与返回路径", "guide.records.navigation.head.from": "入口", "guide.records.navigation.head.action": "用户操作", "guide.records.navigation.head.destination": "落点", "guide.records.navigation.head.expected": "保留或更新", "guide.records.navigation.cancel.from": "查找聊天记录", "guide.records.navigation.cancel.action": "点击「取消」", "guide.records.navigation.cancel.destination": "聊天信息", "guide.records.navigation.cancel.expected": "不改变群设置。", "guide.records.navigation.jump.from": "结果列表", "guide.records.navigation.jump.action": "点其中一条", "guide.records.navigation.jump.destination": "当前群聊", "guide.records.navigation.jump.expected": "定位到所点消息并高亮。", "guide.records.navigation.close.from": "聊天信息", "guide.records.navigation.close.action": "点击左上角返回", "guide.records.navigation.close.destination": "当前群聊", "guide.records.navigation.close.expected": "回到原群，保留未发送文字。"}, "pages": [{"id": "guide", "module": "01  消息", "titleKey": "guide.title", "kind": "guide", "notes": [], "states": [{"id": "default", "labelKey": "guide.default.label", "diagram": {"titleKey": "guide.default.heading", "nodes": [{"id": "start", "key": "guide.default.node.start", "x": 0, "y": 0.5, "kind": "start", "target": {"pageId": "chat", "stateId": "default", "noteId": "reply"}}, {"id": "quote", "key": "guide.default.node.quote", "x": 1, "y": 0.5, "kind": "step", "target": {"pageId": "chat", "stateId": "quote", "noteId": "reply"}}, {"id": "tap", "key": "guide.default.node.tap", "x": 2, "y": 0.5, "kind": "step", "target": {"pageId": "chat", "stateId": "default", "noteId": "reply"}}, {"id": "check", "key": "guide.default.node.check", "x": 3, "y": 0.5, "kind": "decision"}, {"id": "ok", "key": "guide.default.node.ok", "x": 4, "y": 0, "kind": "end", "target": {"pageId": "chat", "stateId": "default", "noteId": "reply"}}, {"id": "gone", "key": "guide.default.node.gone", "x": 4, "y": 1, "kind": "exception", "target": {"pageId": "chat", "stateId": "missing", "noteId": "reply"}}], "edges": [{"from": "start", "to": "quote"}, {"from": "quote", "to": "tap"}, {"from": "tap", "to": "check"}, {"from": "check", "to": "ok", "labelKey": "guide.default.line.check_ok"}, {"from": "check", "to": "gone", "labelKey": "guide.default.line.check_gone"}]}, "tables": [{"id": "states", "titleKey": "guide.default.states.title", "columns": [{"id": "when", "key": "guide.default.states.head.when"}, {"id": "action", "key": "guide.default.states.head.action"}, {"id": "ui", "key": "guide.default.states.head.ui"}, {"id": "data", "key": "guide.default.states.head.data"}], "rows": [{"id": "quote", "target": {"pageId": "chat", "stateId": "quote", "noteId": "reply"}, "cells": ["guide.default.states.quote.when", "guide.default.states.quote.action", "guide.default.states.quote.ui", "guide.default.states.quote.data"]}, {"id": "found", "target": {"pageId": "chat", "stateId": "default", "noteId": "reply"}, "cells": ["guide.default.states.found.when", "guide.default.states.found.action", "guide.default.states.found.ui", "guide.default.states.found.data"]}, {"id": "missing", "target": {"pageId": "chat", "stateId": "missing", "noteId": "reply"}, "cells": ["guide.default.states.missing.when", "guide.default.states.missing.action", "guide.default.states.missing.ui", "guide.default.states.missing.data"]}]}, {"id": "acceptance", "titleKey": "guide.default.acceptance.title", "columns": [{"id": "case", "key": "guide.default.acceptance.head.case"}, {"id": "given", "key": "guide.default.acceptance.head.given"}, {"id": "when", "key": "guide.default.acceptance.head.when"}, {"id": "then", "key": "guide.default.acceptance.head.then"}], "rows": [{"id": "cross", "target": {"pageId": "chat", "stateId": "quote", "noteId": "reply"}, "cells": ["guide.default.acceptance.cross.case", "guide.default.acceptance.cross.given", "guide.default.acceptance.cross.when", "guide.default.acceptance.cross.then"]}, {"id": "twice", "target": {"pageId": "chat", "stateId": "missing", "noteId": "reply"}, "cells": ["guide.default.acceptance.twice.case", "guide.default.acceptance.twice.given", "guide.default.acceptance.twice.when", "guide.default.acceptance.twice.then"]}]}]}, {"id": "retry", "labelKey": "guide.retry.label", "diagram": {"titleKey": "guide.retry.heading", "nodes": [{"id": "fail", "key": "guide.retry.node.fail", "x": 0, "y": 0.5, "kind": "start", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}}, {"id": "open", "key": "guide.retry.node.open", "x": 1, "y": 0.5, "kind": "step", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}}, {"id": "ask", "key": "guide.retry.node.ask", "x": 2, "y": 0.5, "kind": "decision"}, {"id": "re", "key": "guide.retry.node.re", "x": 3, "y": 0, "kind": "step", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}}, {"id": "ok", "key": "guide.retry.node.ok", "x": 4, "y": 0, "kind": "end", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}}, {"id": "stay", "key": "guide.retry.node.stay", "x": 3, "y": 1, "kind": "exception", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}}], "edges": [{"from": "fail", "to": "open"}, {"from": "open", "to": "ask"}, {"from": "ask", "to": "re", "labelKey": "guide.retry.line.ask_re"}, {"from": "ask", "to": "stay", "labelKey": "guide.retry.line.ask_stay"}, {"from": "re", "to": "ok"}, {"from": "stay", "to": "open", "labelKey": "guide.retry.line.stay_open"}]}, "tables": [{"id": "retry", "titleKey": "guide.retry.retry.title", "columns": [{"id": "state", "key": "guide.retry.retry.head.state"}, {"id": "action", "key": "guide.retry.retry.head.action"}, {"id": "ui", "key": "guide.retry.retry.head.ui"}, {"id": "next", "key": "guide.retry.retry.head.next"}], "rows": [{"id": "blank", "target": {"pageId": "chat", "stateId": "default", "noteId": "composer"}, "cells": ["guide.retry.retry.blank.state", "guide.retry.retry.blank.action", "guide.retry.retry.blank.ui", "guide.retry.retry.blank.next"]}, {"id": "fail", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}, "cells": ["guide.retry.retry.fail.state", "guide.retry.retry.fail.action", "note.retry.0", "guide.retry.retry.fail.next"]}, {"id": "cancel", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}, "cells": ["guide.retry.retry.cancel.state", "guide.retry.retry.cancel.action", "guide.retry.retry.cancel.ui", "guide.retry.retry.cancel.next"]}, {"id": "success", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}, "cells": ["guide.retry.retry.success.state", "guide.retry.retry.success.action", "guide.retry.retry.success.ui", "guide.retry.retry.success.next"]}]}, {"id": "sync", "titleKey": "guide.retry.sync.title", "columns": [{"id": "event", "key": "guide.retry.sync.head.event"}, {"id": "chat", "key": "guide.retry.sync.head.chat"}, {"id": "list", "key": "guide.retry.sync.head.list"}, {"id": "check", "key": "guide.retry.sync.head.check"}], "rows": [{"id": "send", "target": {"pageId": "chat", "stateId": "default", "noteId": "composer"}, "cells": ["guide.retry.sync.send.event", "guide.retry.sync.send.chat", "guide.retry.sync.send.list", "guide.retry.sync.send.check"]}, {"id": "cancel", "target": {"pageId": "chat", "stateId": "failed", "noteId": "retry"}, "cells": ["guide.retry.sync.cancel.event", "guide.retry.sync.cancel.chat", "guide.retry.sync.cancel.list", "guide.retry.sync.cancel.check"]}]}]}, {"id": "session", "labelKey": "guide.session.label", "diagram": {"titleKey": "guide.session.heading", "nodes": [{"id": "back", "key": "guide.session.node.back", "x": 0, "y": 0.5, "kind": "start", "target": {"pageId": "chat", "stateId": "default", "noteId": "composer"}}, {"id": "test", "key": "guide.session.node.test", "x": 1, "y": 0.5, "kind": "decision"}, {"id": "yes", "key": "guide.session.node.yes", "x": 2, "y": 0, "kind": "step", "target": {"pageId": "list", "stateId": "draft", "noteId": "summary"}}, {"id": "no", "key": "guide.session.node.no", "x": 2, "y": 1, "kind": "step", "target": {"pageId": "list", "stateId": "default", "noteId": "summary"}}, {"id": "restore", "key": "guide.session.node.restore", "x": 3, "y": 0, "kind": "end", "target": {"pageId": "chat", "stateId": "default", "noteId": "composer"}}, {"id": "empty", "key": "guide.session.node.empty", "x": 3, "y": 1, "kind": "end", "target": {"pageId": "list", "stateId": "default", "noteId": "summary"}}], "edges": [{"from": "back", "to": "test"}, {"from": "test", "to": "yes", "labelKey": "guide.session.line.test_yes"}, {"from": "test", "to": "no", "labelKey": "guide.session.line.test_no"}, {"from": "yes", "to": "restore"}, {"from": "no", "to": "empty"}]}, "tables": [{"id": "matrix", "titleKey": "guide.session.matrix.title", "columns": [{"id": "role", "key": "guide.session.matrix.head.role"}, {"id": "show", "key": "guide.session.matrix.head.show"}, {"id": "draft", "key": "guide.session.matrix.head.draft"}, {"id": "where", "key": "guide.session.matrix.head.where"}], "rows": [{"id": "list", "target": {"pageId": "list", "stateId": "draft", "noteId": "summary"}, "cells": ["guide.session.matrix.list.role", "guide.session.matrix.list.show", "guide.session.matrix.list.draft", "guide.session.matrix.list.where"]}, {"id": "group", "target": {"pageId": "chat", "stateId": "default", "noteId": "composer"}, "cells": ["guide.session.matrix.group.role", "guide.session.matrix.group.show", "guide.session.matrix.group.draft", "guide.session.matrix.group.where"]}, {"id": "other", "target": {"pageId": "list", "stateId": "default", "noteId": "unread"}, "cells": ["guide.session.matrix.other.role", "guide.session.matrix.other.show", "guide.session.matrix.other.draft", "guide.session.matrix.other.where"]}]}, {"id": "read", "titleKey": "guide.session.read.title", "columns": [{"id": "action", "key": "guide.session.read.head.action"}, {"id": "row", "key": "guide.session.read.head.row"}, {"id": "total", "key": "guide.session.read.head.total"}, {"id": "other", "key": "guide.session.read.head.other"}], "rows": [{"id": "open", "target": {"pageId": "list", "stateId": "default", "noteId": "unread"}, "cells": ["guide.session.read.open.action", "guide.session.read.open.row", "guide.session.read.open.total", "guide.session.read.open.other"]}, {"id": "search", "target": {"pageId": "list", "stateId": "default", "noteId": "find"}, "cells": ["guide.session.read.search.action", "guide.session.read.search.row", "guide.session.read.search.total", "guide.session.read.search.other"]}]}]}, {"id": "records", "labelKey": "guide.records.label", "diagram": {"titleKey": "guide.records.heading", "nodes": [{"id": "enter", "key": "guide.records.node.enter", "x": 0, "y": 0.5, "kind": "start", "target": {"pageId": "info", "stateId": "default", "noteId": "lookup"}}, {"id": "query", "key": "guide.records.node.query", "x": 1, "y": 0.5, "kind": "step", "target": {"pageId": "search", "stateId": "default", "noteId": "scope"}}, {"id": "match", "key": "guide.records.node.match", "x": 2, "y": 0.5, "kind": "decision"}, {"id": "hit", "key": "guide.records.node.hit", "x": 3, "y": 0, "kind": "step", "target": {"pageId": "search", "stateId": "default", "noteId": "results"}}, {"id": "open", "key": "guide.records.node.open", "x": 4, "y": 0, "kind": "end", "target": {"pageId": "chat", "stateId": "default", "noteId": "reply"}}, {"id": "none", "key": "guide.records.node.none", "x": 3, "y": 1, "kind": "exception", "target": {"pageId": "search", "stateId": "empty", "noteId": "scope"}}], "edges": [{"from": "enter", "to": "query"}, {"from": "query", "to": "match"}, {"from": "match", "to": "hit", "labelKey": "guide.records.line.match_hit"}, {"from": "hit", "to": "open"}, {"from": "match", "to": "none", "labelKey": "guide.records.line.match_none"}, {"from": "none", "to": "query", "labelKey": "guide.records.line.none_query"}]}, "tables": [{"id": "fields", "titleKey": "guide.records.fields.title", "columns": [{"id": "field", "key": "guide.records.fields.head.field"}, {"id": "scope", "key": "guide.records.fields.head.scope"}, {"id": "display", "key": "guide.records.fields.head.display"}, {"id": "case", "key": "guide.records.fields.head.case"}], "rows": [{"id": "text", "target": {"pageId": "search", "stateId": "default", "noteId": "results"}, "cells": ["guide.records.fields.text.field", "guide.records.fields.text.scope", "guide.records.fields.text.display", "guide.records.fields.text.case"]}, {"id": "quote", "target": {"pageId": "search", "stateId": "default", "noteId": "results"}, "cells": ["guide.records.fields.quote.field", "guide.records.fields.quote.scope", "guide.records.fields.quote.display", "guide.records.fields.quote.case"]}, {"id": "empty", "target": {"pageId": "search", "stateId": "empty", "noteId": "scope"}, "cells": ["guide.records.fields.empty.field", "guide.records.fields.empty.scope", "guide.records.fields.empty.display", "guide.records.fields.empty.case"]}]}, {"id": "navigation", "titleKey": "guide.records.navigation.title", "columns": [{"id": "from", "key": "guide.records.navigation.head.from"}, {"id": "action", "key": "guide.records.navigation.head.action"}, {"id": "destination", "key": "guide.records.navigation.head.destination"}, {"id": "expected", "key": "guide.records.navigation.head.expected"}], "rows": [{"id": "cancel", "target": {"pageId": "search", "stateId": "default", "noteId": "scope"}, "cells": ["guide.records.navigation.cancel.from", "guide.records.navigation.cancel.action", "guide.records.navigation.cancel.destination", "guide.records.navigation.cancel.expected"]}, {"id": "jump", "target": {"pageId": "search", "stateId": "default", "noteId": "results"}, "cells": ["guide.records.navigation.jump.from", "guide.records.navigation.jump.action", "guide.records.navigation.jump.destination", "guide.records.navigation.jump.expected"]}, {"id": "close", "target": {"pageId": "info", "stateId": "default", "noteId": "lookup"}, "cells": ["guide.records.navigation.close.from", "guide.records.navigation.close.action", "guide.records.navigation.close.destination", "guide.records.navigation.close.expected"]}]}]}]}, {"id": "list", "module": "01  消息", "titleKey": "page.list", "states": [{"id": "default", "labelKey": "state.list.default"}, {"id": "draft", "labelKey": "state.list.draft"}], "notes": [{"id": "find", "titleKey": "note.find.title", "selector": ".wx-list-search", "side": "left", "sections": [{"label": "展示", "key": "note.find.0"}, {"label": "交互", "key": "note.find.1"}], "guide": {"pageId": "guide", "stateId": "session"}}, {"id": "summary", "titleKey": "note.summary.title", "selector": "[data-thread=\"0\"]", "side": "right", "sections": [{"label": "展示", "key": "note.summary.0"}, {"label": "进入群聊", "key": "note.summary.1"}], "detailsKey": "note.summary.detail", "guide": {"pageId": "guide", "stateId": "session"}}, {"id": "unread", "titleKey": "note.unread.title", "selector": "[data-thread=\"1\"]", "side": "left", "sections": [{"label": "计数", "key": "note.unread.0"}, {"label": "清除", "key": "note.unread.1"}], "guide": {"pageId": "guide", "stateId": "session"}}]}, {"id": "chat", "module": "01  消息", "titleKey": "page.chat", "states": [{"id": "default", "labelKey": "state.chat.default"}, {"id": "quote", "labelKey": "state.chat.quote"}, {"id": "failed", "labelKey": "state.chat.failed"}, {"id": "missing", "labelKey": "state.chat.missing"}], "notes": [{"id": "title", "titleKey": "note.title.title", "selector": ".wx-head", "side": "left", "sections": [{"label": "展示", "key": "note.title.0"}, {"label": "交互", "key": "note.title.1"}]}, {"id": "picture", "titleKey": "note.picture.title", "selector": ".wx-photo-row", "side": "right", "sections": [{"label": "展示", "key": "note.picture.0"}, {"label": "交互", "key": "note.picture.1"}]}, {"id": "reply", "titleKey": "note.reply.title", "selector": "[data-anchor=\"quote\"]", "side": "left", "sections": [{"label": "触发", "key": "note.reply.0"}, {"label": "展示", "key": "note.reply.1"}], "detailsKey": "note.reply.detail", "guide": {"pageId": "guide", "stateId": "default"}}, {"id": "composer", "titleKey": "note.composer.title", "selector": ".wx-compose", "side": "right", "states": ["default", "quote", "missing"], "sections": [{"label": "发送", "key": "note.composer.0"}, {"label": "返回", "key": "note.composer.1"}], "detailsKey": "note.composer.detail", "guide": {"pageId": "guide", "stateId": "retry"}}, {"id": "retry", "titleKey": "note.retry.title", "selector": ".wx-retry-wrap", "side": "right", "states": ["failed"], "sections": [{"label": "展示", "key": "note.retry.0"}, {"label": "重试", "key": "note.retry.1"}], "detailsKey": "note.retry.detail", "guide": {"pageId": "guide", "stateId": "retry"}}]}, {"id": "info", "module": "02  群聊设置", "titleKey": "page.info", "states": [{"id": "default", "labelKey": "state.info.default"}], "notes": [{"id": "members", "titleKey": "note.members.title", "selector": ".wx-members", "side": "left", "sections": [{"label": "展示", "key": "note.members.0"}]}, {"id": "lookup", "titleKey": "note.lookup.title", "selector": "[data-act=\"records\"]", "side": "right", "sections": [{"label": "交互", "key": "note.lookup.0"}], "guide": {"pageId": "guide", "stateId": "records"}}, {"id": "prefs", "titleKey": "note.prefs.title", "selector": ".wx-preferences", "side": "left", "sections": [{"label": "免打扰", "key": "note.prefs.0"}, {"label": "置顶", "key": "note.prefs.1"}]}]}, {"id": "search", "module": "02  群聊设置", "titleKey": "page.search", "states": [{"id": "default", "labelKey": "state.search.default"}, {"id": "empty", "labelKey": "state.search.empty"}], "notes": [{"id": "scope", "titleKey": "note.scope.title", "selector": ".wx-query", "side": "left", "sections": [{"label": "范围", "key": "note.scope.0"}, {"label": "无结果", "key": "note.scope.1"}], "guide": {"pageId": "guide", "stateId": "records"}}, {"id": "results", "titleKey": "note.results.title", "selector": ".wx-results", "side": "right", "states": ["default"], "sections": [{"label": "排序", "key": "note.results.0"}, {"label": "交互", "key": "note.results.1"}], "detailsKey": "note.results.detail", "guide": {"pageId": "guide", "stateId": "records"}}]}], "changes": [{"id": "v1", "title": "第一版", "date": "2025-04-01", "approved": true, "rows": []}, {"id": "v2", "title": "第二版", "date": "2025-04-08", "approved": true, "rows": [{"id": "img", "pageId": "chat", "noteId": "picture", "stateId": "default", "typeKey": "change.img.type", "pageKey": "change.img.page", "summaryKey": "change.img.summary"}, {"id": "prefs", "pageId": "info", "noteId": "prefs", "stateId": "default", "typeKey": "change.prefs.type", "pageKey": "change.prefs.page", "summaryKey": "change.prefs.summary"}, {"id": "scope", "pageId": "search", "noteId": "scope", "stateId": "default", "typeKey": "change.scope.type", "pageKey": "change.scope.page", "summaryKey": "change.scope.summary"}]}, {"id": "v3", "title": "第三版", "date": "2025-04-15", "approved": true, "rows": [{"id": "jump", "pageId": "search", "noteId": "results", "stateId": "default", "typeKey": "change.jump.type", "pageKey": "change.jump.page", "summaryKey": "change.jump.summary"}, {"id": "retry", "pageId": "chat", "noteId": "retry", "stateId": "failed", "typeKey": "change.retry.type", "pageKey": "change.retry.page", "summaryKey": "change.retry.summary"}, {"id": "draft", "pageId": "list", "noteId": "summary", "stateId": "draft", "typeKey": "change.draft.type", "pageKey": "change.draft.page", "summaryKey": "change.draft.summary"}, {"id": "reply", "pageId": "chat", "noteId": "reply", "stateId": "quote", "typeKey": "change.reply.type", "pageKey": "change.reply.page", "summaryKey": "change.reply.summary"}]}]}</script><script id="editor-seed" type="application/json">{"documentId": "wechat-chat-fiction-demo-11", "revision": 0, "entries": {}}</script>
 <script>(()=>{
 'use strict';
 const $=s=>document.querySelector(s),copy=x=>JSON.parse(JSON.stringify(x)),equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -295,7 +333,7 @@ function syncSelection(){
  document.querySelectorAll('#review-stage [data-note],#review-pins [data-focus-note],#review-wires [data-wire]').forEach(el=>el.classList.toggle('is-selected',(el.dataset.note||el.dataset.focusNote||el.dataset.wire)===activeNote));
 }
 function layoutMap(){
- if(viewChanges)return;const stage=$('#review-stage'),device=$('#prototype'),wide=matchMedia('(min-width:1001px)').matches;
+ if(viewChanges||isGuide())return;const stage=$('#review-stage'),device=$('#prototype'),wide=matchMedia('(min-width:1001px)').matches;
  const svg=$('#review-wires'),pins=$('#review-pins');if(!wide&&document.body.dataset.reviewView==='notes'){svg.innerHTML='';pins.hidden=true;return}pins.hidden=false;
  const origin=stage.getBoundingClientRect(),rootRect=device.getBoundingClientRect(),lanes={left:[],right:[]};
  for(const note of currentNotes){const card=[...stage.querySelectorAll('.callout')].find(x=>x.dataset.note===note.id),pin=[...pins.children].find(x=>x.dataset.focusNote===note.id),m=anchorMeasure(note);if(!card||!pin)continue;pin.hidden=!m;if(!m)continue;
@@ -336,7 +374,7 @@ function highlightSearch(root){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let node,offset=0;
  while(node=walker.nextNode()){nodes.push({node,start:offset});offset+=node.textContent.length}
  const text=root.textContent.toLocaleLowerCase(),ranges=[];for(const word of tokens()){let at=0;while(word&&(at=text.indexOf(word,at))>=0){ranges.push([at,at+word.length]);at+=word.length}}
- for(const {node,start}of nodes){if(node.parentElement.closest('button:not(.change-page),summary'))continue;const raw=node.textContent,end=start+raw.length,cuts=new Set([0,raw.length]);for(const[a,b]of ranges)if(a<end&&b>start){cuts.add(Math.max(0,a-start));cuts.add(Math.min(raw.length,b-start))}const points=[...cuts].sort((a,b)=>a-b),out=document.createDocumentFragment();for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1];if(ranges.some(([x,y])=>x<start+b&&y>start+a)){const mark=document.createElement('mark');mark.className='search-match';mark.textContent=raw.slice(a,b);out.append(mark)}else out.append(document.createTextNode(raw.slice(a,b)))}node.replaceWith(out)}
+ for(const {node,start}of nodes){if(node.parentElement.closest('button:not(.change-page,.guide-target),summary'))continue;const raw=node.textContent,end=start+raw.length,cuts=new Set([0,raw.length]);for(const[a,b]of ranges)if(a<end&&b>start){cuts.add(Math.max(0,a-start));cuts.add(Math.min(raw.length,b-start))}const points=[...cuts].sort((a,b)=>a-b),out=document.createDocumentFragment();for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1];if(ranges.some(([x,y])=>x<start+b&&y>start+a)){const mark=document.createElement('mark');mark.className='search-match';mark.textContent=raw.slice(a,b);out.append(mark)}else out.append(document.createTextNode(raw.slice(a,b)))}node.replaceWith(out)}
 }
 function scrollNoteToMatch(card){
  const marks=[...card.querySelectorAll('mark.search-match')],best=tokens().map(word=>marks.filter(x=>x.textContent.toLocaleLowerCase()===word)).filter(x=>x.length).sort((a,b)=>a.length-b.length)[0]?.[0];if(!best)return;
@@ -348,6 +386,7 @@ function collectSearch(){
  for(const page of source.pages){
   const title=plain(value(page.titleKey));if(matches(page.module+' '+title,words))results.push({kind:'page',pageId:page.id,title,location:page.module,snippet:'打开页面'});
   for(const state of page.states)if(matches(value(state.labelKey),words))results.push({kind:'state',pageId:page.id,stateId:state.id,title:plain(value(state.labelKey)),location:page.module+' / '+title,snippet:'页面状态'});
+  if(page.kind==='guide')results.push(...searchGuides(page,words));
   page.notes.forEach((note,index)=>{const fields=[{key:note.titleKey,label:'标题'},...note.sections.map(x=>({key:x.key,label:x.label})),...(note.detailsKey?[{key:note.detailsKey,label:'完整规则'}]:[])],all=fields.map(x=>value(x.key)).join('\n');if(!matches(all,words))return;
    const field=fields.find(x=>matches(value(x.key),words))||fields.find(x=>words.some(w=>plain(value(x.key)).toLocaleLowerCase().includes(w)))||fields[0],stateId=note.states?.includes(route.state)&&page.id===route.page?route.state:note.states?.[0]||page.states[0].id,context=note.contexts?.includes(route.context)&&page.id===route.page?route.context:note.contexts?.[0]||page.initialContext||'active';
    const state=page.states.find(x=>x.id===stateId),loc=title+' / '+plain(value(state.labelKey))+(note.contexts?' / '+(note.contextLabels?.[context]||context):'');results.push({kind:'note',pageId:page.id,stateId,context,noteId:note.id,fieldKey:field.key,title:plain(value(note.titleKey)),number:index+1,location:loc,snippet:snippet(value(field.key),words)});
@@ -358,13 +397,13 @@ function collectSearch(){
 }
 function renderDirectory(){
  $('#search-clear').hidden=!searchQuery;$('#search-count').hidden=!searchQuery;
- if(searchQuery){searchResults=collectSearch();$('#search-count').textContent='找到 '+searchResults.length+' 项';$('#navigation').innerHTML=searchResults.length?searchResults.map((result,index)=>`<button class="search-result" data-search-result="${index}"><small>${esc(result.kind==='note'?'批注 '+result.number:result.kind==='state'?'状态':result.kind==='change'?'变更记录':'页面')} · ${esc(result.location)}</small><b>${searchHighlightHTML(result.title,tokens())}</b><span>${searchHighlightHTML(result.snippet,tokens())}</span></button>`).join(''):'<p class="search-empty">没有找到相关页面或批注，试试其他关键词。</p>';return}
+ if(searchQuery){searchResults=collectSearch();$('#search-count').textContent='找到 '+searchResults.length+' 项';$('#navigation').innerHTML=searchResults.length?searchResults.map((result,index)=>`<button class="search-result" data-search-result="${index}"><small>${esc(result.kind==='note'?'批注 '+result.number:result.kind==='state'?'状态':result.kind==='change'?'变更记录':result.kind==='guide'?'流程与规则':'页面')} · ${esc(result.location)}</small><b>${searchHighlightHTML(result.title,tokens())}</b><span>${searchHighlightHTML(result.snippet,tokens())}</span></button>`).join(''):'<p class="search-empty">没有找到相关页面或批注，试试其他关键词。</p>';return}
  const groups=[...new Set(source.pages.map(p=>p.module))];$('#navigation').innerHTML=groups.map(group=>`<section class="nav-group"><h2>${esc(group)}</h2>${source.pages.filter(p=>p.module===group).map(p=>`<button data-review-page="${esc(p.id)}" class="${!viewChanges&&p.id===route.page?'active':''}">${t(p.titleKey)}</button>`).join('')}</section>`).join('');
 }
-function openSearchResult(index){const result=searchResults[index];if(!result)return;if(result.kind==='change')return openChanges(result);go(result.pageId,result.stateId||'default',{context:result.context||'active'});if(result.noteId){searchTarget=copy(result);requestAnimationFrame(()=>focusNote(result.noteId,'search'))}else setReviewView('prototype')}
-function clearSearch(){searchQuery='';searchResults=[];searchTarget=null;$('#review-search').value='';if(viewChanges)renderChanges();updateNotes(true);renderDirectory();$('#review-search').focus()}
+function openSearchResult(index){const result=searchResults[index];if(!result)return;if(result.kind==='change')return openChanges(result);if(result.kind==='guide')return go(result.pageId,result.stateId,{fieldKey:result.fieldKey,replace:true});go(result.pageId,result.stateId||'default',{context:result.context||'active'});if(result.noteId){searchTarget=copy(result);requestAnimationFrame(()=>focusNote(result.noteId,'search'))}else setReviewView('prototype')}
+function clearSearch(){searchQuery='';searchResults=[];searchTarget=null;$('#review-search').value='';if(viewChanges)renderChanges();if(isGuide()&&guideMatch){guideMatch="";renderGuide()}updateNotes(true);renderDirectory();$('#review-search').focus()}
 function wireReviewMap(){
- $('#review-search').addEventListener('input',e=>{searchQuery=e.target.value.trim();searchTarget=null;if(viewChanges)renderChanges();updateNotes(true);renderDirectory()});$('#search-clear').onclick=clearSearch;
+ $('#review-search').addEventListener('input',e=>{searchQuery=e.target.value.trim();searchTarget=null;if(viewChanges)renderChanges();if(isGuide()&&guideMatch){guideMatch="";renderGuide()}updateNotes(true);renderDirectory()});$('#search-clear').onclick=clearSearch;
  $('#review-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&searchResults.length){e.preventDefault();openSearchResult(0)}if(e.key==='Escape'){e.preventDefault();clearSearch()}});
  $('#review-stage').addEventListener('toggle',scheduleMap,true);document.addEventListener('scroll',e=>{if($('#prototype').contains(e.target))updateNotes();scheduleMap()},true);window.addEventListener('resize',()=>{updateNotes(true);scheduleMap()});
  const resize=new ResizeObserver(scheduleMap);resize.observe($('#review-stage'));resize.observe($('#prototype'));resize.observe($('#notes-left'));resize.observe($('#notes-right'));
@@ -373,15 +412,15 @@ function wireReviewMap(){
 }
 
 function navigation(){
- renderDirectory();
+ renderDirectory();guideToolbar();
  document.body.classList.toggle('is-changes',viewChanges);
  $('#doc-title').textContent=source.title;document.title=source.title;$('#module-name').textContent=viewChanges?'版本与范围':pageDef().module;$('#page-title').innerHTML=viewChanges?'变更记录':t(pageDef().titleKey);$('#page-title').dataset.edit=viewChanges?'':pageDef().titleKey;
  $('#open-changes').classList.toggle('active',viewChanges);
  $('#states').innerHTML=viewChanges?'':pageDef().states.map(s=>`<button data-review-state="${esc(s.id)}" class="${route.state===s.id?'active':''}" data-edit="${esc(s.labelKey)}">${t(s.labelKey)}</button>`).join('');
 }
-function noteMarkup(note,index){return `<article class="callout" data-note="${esc(note.id)}" tabindex="0" role="group" aria-label="批注${index+1}：${esc(plain(value(note.titleKey)))}"><header><button class="note-number" data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">${index+1}</button><h2 data-edit="${esc(note.titleKey)}">${t(note.titleKey)}</h2><button data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">↗</button></header>${note.sections.map(s=>`<section class="note-section"><h3>${esc(s.label)}</h3><p data-edit="${esc(s.key)}">${t(s.key)}</p></section>`).join('')}${note.detailsKey?`<details><summary>展开完整规则</summary><p data-edit="${esc(note.detailsKey)}">${t(note.detailsKey)}</p></details>`:''}</article>`}
+function noteMarkup(note,index){return `<article class="callout" data-note="${esc(note.id)}" tabindex="0" role="group" aria-label="批注${index+1}：${esc(plain(value(note.titleKey)))}"><header><button class="note-number" data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">${index+1}</button><h2 data-edit="${esc(note.titleKey)}">${t(note.titleKey)}</h2><button data-focus-module="${esc(note.id)}" aria-label="定位界面区域${index+1}">↗</button></header>${note.sections.map(s=>`<section class="note-section"><h3>${esc(s.label)}</h3><p data-edit="${esc(s.key)}">${t(s.key)}</p></section>`).join('')}${note.detailsKey?`<details><summary>展开完整规则</summary><p data-edit="${esc(note.detailsKey)}">${t(note.detailsKey)}</p></details>`:''}${guideNoteLink(note)}</article>`}
 function updateNotes(force=false){
- if(viewChanges)return;
+ if(viewChanges||isGuide())return;
  const notes=matchingNotes().filter(n=>anchorMeasure(n));
  const signature=route.page+'|'+route.state+'|'+route.context+'|'+notes.map(n=>n.id).join(',');if(!force&&signature===notesSignature){scheduleMap();return}notesSignature=signature;currentNotes=notes;
  const left=notes.filter(n=>n.side==='left'),right=notes.filter(n=>n.side!=='left');
@@ -390,17 +429,21 @@ function updateNotes(force=false){
  renderPins();syncSelection();
 }
 function renderPrototype(){
+ if(isGuide()){renderGuide();return}
  const renderer=renderers.get(route.page),scroll=route.scroll||0;
  $('#prototype').innerHTML=renderer?renderer():`<div class="app-empty">请为此页面补充原型。</div>`;$('#prototype').scrollTop=scroll;
  matchingNotes().forEach(n=>{const anchor=noteAnchor(n);if(anchor){anchor.dataset.reviewNumber=String(noteNumber(n));anchor.classList.add('review-module')}});
  requestAnimationFrame(()=>updateNotes(true));
 }
 function updateURL(){const url=new URL(location);url.searchParams.set('page',viewChanges?'changes':route.page);url.searchParams.set('state',route.state);history.replaceState(null,'',url)}
-function refresh({prototype=false}={}){navigation();if(viewChanges)renderChanges();else{if(prototype)renderPrototype();else updateNotes(true)}status()}
+function refresh({prototype=false}={}){navigation();if(viewChanges)renderChanges();else if(isGuide())renderGuide();else{if(prototype)renderPrototype();else updateNotes(true)}status()}
 function go(id,stateId='default',options={}){
  const def=source.pages.find(p=>p.id===id);if(!def){notify('目标页面不存在');return}activeNote='';searchTarget=null;
+ guideMatch=options.fieldKey||'';guideFocus=null;
+ if(id!==route.page||def.kind!=='guide'||viewChanges)guideOrigin=null;
+ if(def.kind==='guide'||isGuide())window.scrollTo(0,0);
  route.scroll=$('#prototype').scrollTop;
- if(!options.replace)stack.push(copy(route));
+ if(!options.replace&&!isGuide()&&def.kind!=='guide')stack.push(copy(route));
  viewChanges=false;$('#changes-view').hidden=true;$('#review-stage').hidden=false;
  route={page:id,state:def.states.some(s=>s.id===stateId)?stateId:def.states[0].id,context:options.context||def.initialContext||'active',scroll:0};
  renderPrototype();navigation();updateURL();
@@ -485,6 +528,226 @@ $('#changes-view').addEventListener('click',e=>{
   if(version)document.getElementById('review-version-'+version.dataset.versionJump)?.scrollIntoView({block:'start'});
 });
 
+// A guide is a full-width review page. The SVG, Mermaid and tables use the same field values.
+const guideView = $('#guide-view');
+const isGuide = () => !viewChanges && pageDef().kind==='guide';
+const guideState = () => pageDef().states.find(s=>s.id===route.state);
+const guideText = key => plain(value(key));
+let guideOrigin=null, guideMatch='', guideFocus=null;
+function guideNoteLink(note){
+  if(!note.guide)return '';
+  return `<button class="guide-link" data-guide-note="${esc(note.id)}">流程图与规则表 <span>↗</span></button>`;
+}
+function guideLines(text, limit){
+  const result=[];
+  for(const para of text.split('\n')){
+    let line='',width=0;
+    for(const char of para){
+      const w=char.codePointAt(0)>255?1:.56;
+      if(width+w>limit&&line){result.push(line);line='';width=0}
+      line+=char;width+=w;
+    }
+    result.push(line);
+  }
+  return result;
+}
+function guideRichText(key,lines,x,y,colour,size){
+  // Line breaks are computed from plain text. Preserve the exact emphasis spans in SVG.
+  let bold=false,red=false;
+  const glyphs=[];
+  for(const part of value(key).split(/(\*\*|\[\[\/?red\]\])/g)){
+    if(part==='**'){bold=!bold;continue}
+    if(part==='[[red]]'||part==='[[/red]]'){red=part==='[[red]]';continue}
+    for(const c of part)if(c!=='\n')glyphs.push({c,bold,red});
+  }
+  let offset=0;
+  return lines.map((line,i)=>{
+    const runs=[];
+    for(const c of line){
+      const style=glyphs[offset++];
+      if(!runs.length||runs.at(-1).bold!==style.bold||runs.at(-1).red!==style.red)
+        runs.push({bold:style.bold,red:style.red,text:''});
+      runs.at(-1).text+=c;
+    }
+    const content=runs.map(r=>`<tspan fill="${r.red?'#c63434':colour}" font-weight="${r.bold?750:550}">${esc(r.text)}</tspan>`).join('');
+    return `<tspan x="${x}" y="${y+(i-(lines.length-1)/2)*(size+4)+size*.34}">${content}</tspan>`;
+  }).join('');
+}
+function drawDiagram(d,standalone=false){
+  const palette={
+    step:['#ffffff','#c2d1df','#203246'],start:['#eaf2ff','#8aace0','#214f8c'],
+    decision:['#fff4d6','#dfaf45','#754907'],end:['#dff6eb','#64b995','#116748'],
+    exception:['#fff0eb','#e7a58d','#933e26']
+  };
+  const items=d.nodes.map(n=>{
+    const diamond=n.kind==='decision';
+    const lines=guideLines(guideText(n.key),diamond?7:9);
+    const h=Math.max(diamond?86:56,lines.length*(diamond?31:20)+20);
+    return {...n,lines,h,w:diamond?154:144};
+  });
+  const gap=Math.max(...items.map(n=>n.h))+44;
+  const edges=d.edges.map(e=>({...e,lines:e.labelKey?guideLines(guideText(e.labelKey),5):[]}));
+  const maxX=Math.max(...items.map(n=>n.x)),maxY=Math.max(...items.map(n=>n.y));
+  const labelSize=Math.max(0,...edges.map(e=>e.lines.length));
+  const firstY=gap/2, row=gap+Math.max(0,labelSize-1)*14;
+  const longLabel=edges.some(e=>e.lines.some(l=>Array.from(l).length>=5));
+  const dx=longLabel?266:244,width=204+maxX*dx;
+  for(const n of items){n.cx=102+n.x*dx;n.cy=firstY+n.y*row}
+  const get=id=>items.find(n=>n.id===id);
+  let bottom=firstY+row*maxY+gap/2;
+  const label=(lines,x,y,key,colour,size)=>{
+    const ink=!standalone&&guideMatch===key?'#8b4900':colour;
+    return `<text font-size="${size}" text-anchor="middle">${guideRichText(key,lines,x,y,ink,size)}</text>`;
+  };
+  const keyAttr=key=>standalone?'':`data-edit="${esc(key)}"`;
+  const paths=edges.map(e=>{
+    const a=get(e.from),b=get(e.to);
+    const sx=a.cx+a.w/2,tx=b.cx-b.w/2;
+    let line,x=(sx+tx)/2,y=b.cy;
+    if(b.x<=a.x){
+      y=bottom+11;
+      x=(a.cx+b.cx)/2;
+      line=`M${a.cx} ${a.cy+a.h/2} V${y} H${b.cx} V${b.cy+b.h/2+4}`;
+      bottom=y+22+9*e.lines.length;
+    }else if(a.y!==b.y){
+      const elbow=sx+13;
+      line=`M${sx} ${a.cy} H${elbow} V${b.cy} H${tx-4}`;
+      x=(elbow+tx)/2-5;
+    }else line=`M${sx} ${a.cy} H${tx-4}`;
+    const h=e.lines.length*16+4;
+    const w=Math.min(b.x<=a.x?136:72, Math.max(31, 8+12*Math.max(0,...e.lines.map(l=>Array.from(l).length))));
+    return `<path d="${line}" stroke="#8095a7" fill="none" stroke-linejoin="round" stroke-width="1.7" marker-end="url(#guide-arrow)"/>${e.labelKey?`<g ${keyAttr(e.labelKey)}><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="5" fill="${!standalone&&guideMatch===e.labelKey?'#ffed98':'#fff'}"/>${label(e.lines,x,y,e.labelKey,'#486175',12)}</g>`:''}`;
+  }).join('');
+  const shapes=items.map((n,i)=>{
+    let [fill,stroke,ink]=palette[n.kind];
+    if(!standalone&&guideMatch===n.key){fill='#ffe99b';stroke='#bb7807'}
+    const x=n.cx,y=n.cy,a=n.w/2,b=n.h/2;
+    const shape=n.kind==='decision'?`<polygon points="${x-a},${y} ${x},${y-b} ${x+a},${y} ${x},${y+b}"/>`:
+      `<rect x="${x-a}" y="${y-b}" width="${2*a}" height="${2*b}" rx="${['start','end'].includes(n.kind)?b:12}"/>`;
+    const link=!standalone&&n.target?`data-guide-node="${i}" role="button" tabindex="0" aria-label="查看原型，${esc(guideText(n.key))}"`:'';
+    return `<g ${keyAttr(n.key)} ${link}><g fill="${fill}" stroke="${stroke}" stroke-width="1.4">${shape}</g>${label(n.lines,x,y,n.key,ink,14.5)}</g>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${bottom}" width="${width}" height="${bottom}" font-family="PingFang SC,Microsoft YaHei,sans-serif" aria-label="${esc(guideText(d.titleKey))}"><defs><marker id="guide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8095a7"/></marker></defs>${paths}${shapes}</svg>`;
+}
+function guideMermaid(d){
+  const text=key=>guideText(key).replace(/[\r\n]+/g,' ').replace(/"/g,'#quot;').replace(/\|/g,'#124;');
+  const ref=id=>'N'+d.nodes.findIndex(n=>n.id===id);
+  return ['graph LR',...d.nodes.map(n=>{
+    const l='"'+text(n.key)+'"';
+    return '    '+ref(n.id)+(n.kind==='decision'?'{'+l+'}':'['+l+']');
+  }),...d.edges.map(e=>'    '+ref(e.from)+' -->'+(e.labelKey?'|'+text(e.labelKey)+'|':'')+' '+ref(e.to))].join('\n')+'\n';
+}
+function saveDiagram(format){
+  const d=guideState().diagram,svg=format==='svg';
+  const blob=new Blob([svg?drawDiagram(d,true):guideMermaid(d)],{type:svg?'image/svg+xml;charset=utf-8':'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.download=guideText(guideState().labelKey).replace(/[<>:"/\\|?*]/g,'-')+'.'+format;
+  a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function guideTable(table,index){
+  const heading=table.columns.map(col=>`<th scope="col" data-edit="${esc(col.key)}">${t(col.key)}</th>`).join('');
+  const rows=table.rows.map((row,j)=>`<tr>${row.cells.map((key,i)=>{
+    const attr=`data-edit="${esc(key)}"`;
+    if(i===0&&row.target)return `<th scope="row"><button class="guide-target" data-guide-row="${index}/${j}" ${attr}>${t(key)} ↗</button></th>`;
+    const tag=i?'td':'th scope="row"';
+    return `<${tag} ${attr}>${t(key)}</${i?'td':'th'}>`;
+  }).join('')}</tr>`).join('');
+  return `<section class="guide-box" data-guide-block="${esc(table.titleKey)}"><header><h2 data-edit="${esc(table.titleKey)}">${t(table.titleKey)}</h2><small>${table.rows.length} 项</small></header>
+    <div class="guide-scroll"><table aria-label="${esc(guideText(table.titleKey))}" style="min-width:${Math.max(620,table.columns.length*173)}px"><thead><tr>${heading}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+function renderGuide(){
+  if(!isGuide())return;
+  const s=guideState(),d=s.diagram;
+  const id=JSON.stringify([route.page,route.state]);
+  const same=guideView.dataset.route===id;
+  const large=same&&guideView.querySelector('.guide-large');
+  const scroll=same?[...guideView.querySelectorAll('.guide-scroll')].map(el=>el.scrollLeft):[];
+  guideView.dataset.route=id;
+  const graph=d?`<section class="guide-box" data-guide-block="${esc(d.titleKey)}"><header><h2 data-edit="${esc(d.titleKey)}">${t(d.titleKey)}</h2>
+    <div class="guide-tools"><button data-guide-scale>${large?"适应宽度":"放大"}</button><button data-guide-file="svg">下载 SVG</button><button data-guide-file="mmd">下载 Mermaid</button></div></header>
+    <div class="guide-scroll guide-graphic${large?" guide-large":""}">${drawDiagram(d)}</div></section>`:'';
+  guideView.innerHTML=`<div class="guide-caption">${guideOrigin?'<button data-guide-origin>← 返回原批注</button>':''} <span>${d?"菱形表示判断条件。":""}${d?.nodes.some(n=>n.target)?"点击步骤查看对应原型。":""}${s.tables.some(t=>t.rows.some(r=>r.target))?"表格中带 ↗ 的场景可直接跳转。":""}</span></div>${graph}${s.tables.map(guideTable).join('')}`;
+  guideView.querySelectorAll('.guide-scroll').forEach((el,i)=>el.scrollLeft=scroll[i]||0);
+  if(guideMatch){
+    const el=[...guideView.querySelectorAll('[data-edit]')].find(e=>e.dataset.edit===guideMatch);
+    if(el){
+      if(!el.ownerSVGElement){(el.closest('tr')||el).classList.add('guide-match');highlightSearch(el)}
+      requestAnimationFrame(()=>el.scrollIntoView({block:'center',inline:'center'}));
+    }
+  }
+}
+function searchGuides(page,words){
+  const found=[];
+  for(const s of page.states){
+    const location=guideText(page.titleKey)+' / '+guideText(s.labelKey);
+    const collect=(block,keys)=>{
+      const heading=guideText(block.titleKey);
+      for(const key of [block.titleKey,...keys]){
+        const body=guideText(key);
+        if(!matches(body,words)&&!(words.some(w=>body.toLocaleLowerCase().includes(w))&&matches(location+' '+heading+' '+body,words)))continue;
+        found.push({kind:'guide',location,pageId:page.id,stateId:s.id,title:heading,fieldKey:key,snippet:snippet(body,words)});
+      }
+    };
+    if(s.diagram)collect(s.diagram,[...s.diagram.nodes.map(n=>n.key),...s.diagram.edges.map(e=>e.labelKey).filter(Boolean)]);
+    for(const table of s.tables)collect(table,[...table.columns.map(c=>c.key),...table.rows.flatMap(r=>r.cells)]);
+  }
+  return found;
+}
+function guideToolbar(){
+  document.body.classList.toggle('is-guide',isGuide());
+  guideView.hidden=!isGuide();
+  const control=$('#back-to-guide');
+  control.hidden=viewChanges||isGuide()||!guideFocus||guideFocus.target!==route.page;
+}
+function jumpFromGuide(target,focus){
+  if(!target)return;
+  const saved={page:route.page,state:route.state,scroll:window.scrollY,target:target.pageId,focus,origin:guideOrigin};
+  openChangePage(target);
+  guideFocus=saved;guideToolbar();
+}
+$('#back-to-guide').onclick=()=>{
+  if(!guideFocus)return;
+  const saved=guideFocus;
+  go(saved.page,saved.state,{replace:true});
+  guideOrigin=saved.origin;renderGuide();
+  requestAnimationFrame(()=>{
+    window.scrollTo(0,saved.scroll);
+    guideView.querySelector(saved.focus)?.focus({preventScroll:true});
+  });
+};
+guideView.addEventListener('click',e=>{
+  const button=e.target.closest('button,[data-guide-node]');
+  if(!button)return;
+  const data=button.dataset;
+  if(data.guideFile)return saveDiagram(data.guideFile);
+  if(data.guideScale!==undefined){
+    const large=guideView.querySelector('.guide-graphic').classList.toggle('guide-large');
+    button.textContent=large?'适应宽度':'放大';return;
+  }
+  if(data.guideOrigin!==undefined&&guideOrigin){
+    const origin=guideOrigin;guideOrigin=null;
+    openChangePage(origin);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo(0,origin.scroll)));return;
+  }
+  if(data.guideNode!==undefined)return jumpFromGuide(guideState().diagram.nodes[+data.guideNode].target,'[data-guide-node="'+data.guideNode+'"]');
+  if(data.guideRow){
+    const [i,j]=data.guideRow.split('/').map(Number);
+    jumpFromGuide(guideState().tables[i].rows[j].target,'[data-guide-row="'+data.guideRow+'"]');
+  }
+});
+guideView.addEventListener('keydown',e=>{
+  if(!e.target.matches('[data-guide-node]')||!['Enter',' '].includes(e.key))return;
+  e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+});
+$('#review-stage').addEventListener('click',e=>{
+  const button=e.target.closest('[data-guide-note]');
+  if(!button)return;
+  const note=pageDef().notes.find(n=>n.id===button.dataset.guideNote);
+  const origin={pageId:route.page,stateId:route.state,context:route.context,noteId:note.id,scroll:window.scrollY};
+  go(note.guide.pageId,note.guide.stateId,{replace:true});
+  guideOrigin=origin;renderGuide();
+});
+
 // This sidebar edits one field at a time. Capture the revision when the field opens.
 const panel = $('#editor-panel'), input = $('#editor-value');
 let initialText = '', previousField = null;
@@ -538,6 +801,12 @@ function showEditor(target){
     syncSelection();
     subject = '批注 ' + card.querySelector('.note-number').textContent + ' · ' + card.querySelector('h2').textContent;
     label = target.closest('.note-section')?.querySelector('h3')?.textContent || (target.closest('details')?'完整规则':'批注标题');
+  }else if(target.closest('[data-guide-block]')){
+    const section=target.closest('[data-guide-block]');
+    subject=guideText(section.dataset.guideBlock);
+    const cell=target.closest('td,th');
+    label=cell?section.querySelectorAll('thead th')[cell.cellIndex].textContent:
+          target.closest('svg')?'流程节点或分支':'标题';
   }else if(row){
     const version = row.closest('.change-version');
     path = '变更记录 / ' + version.querySelector('h2').firstChild.textContent;
@@ -559,7 +828,7 @@ function showEditor(target){
   requestAnimationFrame(()=>{
     if(panel.hidden)return;
     layoutMap();
-    if(row)target.scrollIntoView({block:'nearest',inline:'nearest'});
+    if(row||target.closest('#guide-view'))target.scrollIntoView({block:'nearest',inline:'nearest'});
     else {
       revealHorizontal(card || target.closest('#prototype'));
       if(card && innerWidth>=780)target.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -579,6 +848,18 @@ function handleEditingClick(e){
 }
 function saveEditor(){
   if(panel.hidden)return;
+  if(hasDraft() && isGuide()){
+    const d=guideState().diagram;
+    for(const n of d?.nodes||[]){
+      if(n.kind!=='decision')continue;
+      const keys=d.edges.filter(e=>e.from===n.id).map(e=>e.labelKey);
+      if(!keys.includes(selectedKey))continue;
+      const labels=keys.map(k=>plain(k===selectedKey?input.value:value(k)).trim());
+      if(labels.includes('')||new Set(labels).size!==keys.length){
+        warnEditor('同一个判断的每条分支都要写明条件，且不能重复。');return;
+      }
+    }
+  }
   if(hasDraft())setEdit(selectedKey,input.value);
   closeEditor();
 }
