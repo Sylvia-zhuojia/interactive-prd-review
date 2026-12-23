@@ -46,3 +46,48 @@ body.is-changes :is(#states,.mobile-switch,#review-canvas){display:none!importan
  .first-review{padding:0 14px 14px}
  .change-intro button{font-size:11px}
 }
+
+/* Keep the current screen visible while editing a field in the right rail. */
+:root{--editor-width:clamp(310px,21vw,384px);--editor-color:var(--jade,var(--accent-ink))}
+#editor-panel{position:fixed;z-index:18;inset:0 0 0 auto;width:var(--editor-width);display:flex;flex-direction:column;background:white;color:var(--ink);border-left:1px solid var(--line);box-shadow:-4px 0 18px #182d3b05}
+#editor-panel header,#editor-panel footer{padding:19px 22px;display:flex;align-items:center;gap:10px;flex:none}
+#editor-panel header{justify-content:space-between;border-bottom:1px solid var(--line)}
+#editor-panel h2{font-size:18px;font-weight:650}
+#editor-close{color:var(--muted);font-size:23px;line-height:26px}
+.editor-body{overflow:auto;padding:24px 22px;flex:1;min-height:0;overflow-wrap:anywhere}
+.editor-location{padding-left:12px;border-left:3px solid var(--editor-color);margin-bottom:27px}
+.editor-location small{display:block;color:var(--muted);font-size:12px}
+.editor-location strong{display:block;margin-top:3px;font-size:15px;font-weight:630}
+#editor-label,#editor-panel h3{display:block;margin:0 0 9px;font-size:13px;font-weight:600}
+.editor-input{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.editor-input:focus-within{border-color:var(--editor-color);box-shadow:0 0 0 2px #0888510c}
+.editor-tools{display:flex;padding:7px;gap:7px;border-bottom:1px solid var(--line)}
+.editor-tools button{font-size:12px;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:5px}
+.editor-tools button:hover{background:var(--canvas)}
+.editor-tools b{font:700 14px Arial,sans-serif}
+.editor-tools [data-format=red] b{color:var(--red);border-bottom:2px solid currentColor}
+#editor-value{font:inherit;display:block;outline:none;border:0;color:inherit;width:100%;padding:12px;line-height:1.8;resize:vertical;min-height:105px;max-height:48dvh}
+#editor-help{font-size:12px;line-height:1.7;color:var(--muted);margin:9px 0 26px}
+#editor-preview{border-radius:9px;background:var(--canvas);padding:14px;line-height:1.8;overflow-wrap:anywhere}
+#editor-preview.editor-history .changed{color:inherit}
+#editor-warning{margin:12px 0;font-size:13px;color:var(--red)}
+#editor-panel footer{border-top:1px solid var(--line);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#editor-panel footer button{padding:10px 0;font-size:14px;font-weight:550;border-radius:8px;flex:1;border:1px solid var(--line)}
+#editor-panel #editor-save{background:var(--editor-color);color:white;border-color:transparent;flex:1.55}
+html.is-editing .editing-field,html.is-editing .editing-field:hover{outline:2px solid var(--editor-color);outline-offset:3px;border-radius:3px}
+html.has-editor #toggle-edit{color:var(--editor-color);background:var(--accent)}
+@media(min-width:780px){html.has-editor .workspace{margin-right:var(--editor-width)}}
+@media(min-width:1001px){
+ html.has-editor .review-stage{grid-template-columns:minmax(206px,1fr) var(--device-width) minmax(214px,1fr);width:100%;min-width:calc(var(--device-width) + 472px);max-width:calc(var(--device-width) + 640px)}
+ html.has-editor .review-canvas{max-width:none}
+}
+@media(min-width:780px) and (max-width:1460px){
+ html.has-editor .sidebar{display:none}
+ html.has-editor .workspace{margin-left:0;padding-inline:20px}
+}
+@media(max-width:779px){
+ #editor-panel{width:min(94vw,355px);box-shadow:-8px 0 36px #17292f24}
+ #editor-panel header,#editor-panel footer{padding:14px 17px}
+ .editor-body{padding:18px 17px}
+ #editor-value{font-size:16px}
+}

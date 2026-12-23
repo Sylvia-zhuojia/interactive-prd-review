@@ -54,7 +54,7 @@ function back(){if(!stack.length)return go(source.initialPage,'default',{replace
 function root(id){const origin=[...stack].reverse().find(r=>r.page===id);stack=[];if(origin){route=origin;viewChanges=false;$('#changes-view').hidden=true;$('#review-stage').hidden=false;renderPrototype();navigation();updateURL()}else go(id,'default',{replace:true})}
 function setContext(context){activeNote='';searchTarget=null;route.context=context;route.scroll=$('#prototype').scrollTop;renderPrototype();updateNotes(true)}
 __REVIEW_CHANGES__
-function showEditor(key){if(!(key in source.fields))return;selectedKey=key;selectedBaseRevision=pending[key]?.baseRevision??state.entries[key]?.revision??0;selectedPendingId=pending[key]?.id??null;$('#editor-label').textContent='修改这处文字；不改变已定布局和跳转。';$('#editor-value').value=value(key);$('#editor-dialog').showModal();$('#editor-value').focus()}
+__REVIEW_EDITOR__
 function setEdit(key,text){const previous=pending[key],current=state.entries[key];pending[key]={key,value:text,baseRevision:previous?.baseRevision??selectedBaseRevision,id:client+'-'+Date.now()+'-'+Math.random(),at:Date.now()};if(current?.value===text)delete pending[key];persist();refresh({prototype:key.startsWith('ui.')});clearTimeout(editTimer);editTimer=setTimeout(flush,350)}
 function mergeRemote(remote){
  if(remote.documentId!==source.documentId)throw Error('文档不匹配');
@@ -90,18 +90,19 @@ function exportHTML(){
  const outputState=copy(state);outputState.pending=copy(pending);
  const doc=document.documentElement.cloneNode(true);doc.querySelector('#editor-seed').textContent=JSON.stringify(outputState).replace(/</g,'\\u003c');
  const config=copy(source);doc.querySelector('#review-source').textContent=JSON.stringify(config).replace(/</g,'\\u003c');
- doc.querySelectorAll('dialog[open]').forEach(el=>el.removeAttribute('open'));doc.classList.remove('is-editing');
+ doc.querySelectorAll('dialog[open]').forEach(el=>el.removeAttribute('open'));doc.classList.remove('is-editing','has-editor');
+ doc.querySelector('#editor-panel').hidden=true;doc.querySelectorAll('.editing-field').forEach(el=>el.classList.remove('editing-field'));
  const blob=new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=source.title.replace(/[<>:"/\\|?*]/g,'-')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('已导出包含当前修改的HTML');
 }
 function start(){
- $('#toggle-edit').textContent='编辑模式';document.documentElement.classList.remove('is-editing');
+ $('#toggle-edit').textContent='编辑模式';document.documentElement.classList.remove('is-editing','has-editor');
  document.documentElement.style.setProperty('--device-width',source.device.width+'px');document.documentElement.style.setProperty('--device-height',source.device.height+'px');$('#review-notice').textContent=source.reviewNotice||'';
  wireReviewMap();
  const params=new URLSearchParams(location.search),id=params.get('page');if(id==='changes')openChanges();else go(source.pages.some(p=>p.id===id)?id:source.initialPage,params.get('state')||'default',{replace:true});
  if(recovery.length)showConflict();else finishRecovery();pull();setInterval(pull,3500);status();
 }
 // Capture editing before any prototype event can fire. Only stable text fields are editable.
-window.addEventListener('click',e=>{if(!editing)return;const target=e.target.closest('[data-edit]');if(target?.dataset.edit){e.preventDefault();e.stopImmediatePropagation();showEditor(target.dataset.edit);return}if(e.target.closest('#prototype')){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.addEventListener('click',handleEditingClick,true);
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-review-page]');if(p)return go(p.dataset.reviewPage);
  const s=e.target.closest('[data-review-state]');if(s)return go(route.page,s.dataset.reviewState,{replace:true,context:route.context});
@@ -113,7 +114,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{const card=e.target.closest('.callout');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focusNote(card.dataset.note)}});
 $('#toggle-edit').onclick=()=>{editing=!editing;document.documentElement.classList.toggle('is-editing',editing);$('#toggle-edit').textContent=editing?'完成编辑':'编辑模式'};
-$('#editor-save').onclick=()=>{setEdit(selectedKey,$('#editor-value').value);$('#editor-dialog').close()};
+
 $('#open-changes').onclick=()=>openChanges();$('#export-html').onclick=exportHTML;
 $('#keep-local').onclick=()=>resolveConflict(true);$('#keep-remote').onclick=()=>resolveConflict(false);
 $('#conflict-dialog').addEventListener('cancel',e=>e.preventDefault());

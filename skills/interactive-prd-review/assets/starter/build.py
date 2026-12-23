@@ -119,7 +119,8 @@ def build():
     shell = (ROOT/'shell.html').read_text(encoding='utf-8')
     runtime = (ROOT/'review.js').read_text(encoding='utf-8')
     for placeholder, name in [('__REVIEW_MAP_SEARCH__','review-map-search.js'),
-                              ('__REVIEW_CHANGES__','review-changes.js')]:
+                              ('__REVIEW_CHANGES__','review-changes.js'),
+                              ('__REVIEW_EDITOR__','review-editor.js')]:
         runtime = runtime.replace(placeholder, (ROOT/name).read_text(encoding='utf-8'))
     replacements = {'__STYLE__':css, '__SOURCE__':seed_json(config), '__STATE__':seed_json(state),
                     '__RUNTIME__':runtime, '__PROTOTYPE__':proto}

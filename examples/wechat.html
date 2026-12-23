@@ -47,6 +47,51 @@ body.is-changes :is(#states,.mobile-switch,#review-canvas){display:none!importan
  .change-intro button{font-size:11px}
 }
 
+/* Keep the current screen visible while editing a field in the right rail. */
+:root{--editor-width:clamp(310px,21vw,384px);--editor-color:var(--jade,var(--accent-ink))}
+#editor-panel{position:fixed;z-index:18;inset:0 0 0 auto;width:var(--editor-width);display:flex;flex-direction:column;background:white;color:var(--ink);border-left:1px solid var(--line);box-shadow:-4px 0 18px #182d3b05}
+#editor-panel header,#editor-panel footer{padding:19px 22px;display:flex;align-items:center;gap:10px;flex:none}
+#editor-panel header{justify-content:space-between;border-bottom:1px solid var(--line)}
+#editor-panel h2{font-size:18px;font-weight:650}
+#editor-close{color:var(--muted);font-size:23px;line-height:26px}
+.editor-body{overflow:auto;padding:24px 22px;flex:1;min-height:0;overflow-wrap:anywhere}
+.editor-location{padding-left:12px;border-left:3px solid var(--editor-color);margin-bottom:27px}
+.editor-location small{display:block;color:var(--muted);font-size:12px}
+.editor-location strong{display:block;margin-top:3px;font-size:15px;font-weight:630}
+#editor-label,#editor-panel h3{display:block;margin:0 0 9px;font-size:13px;font-weight:600}
+.editor-input{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.editor-input:focus-within{border-color:var(--editor-color);box-shadow:0 0 0 2px #0888510c}
+.editor-tools{display:flex;padding:7px;gap:7px;border-bottom:1px solid var(--line)}
+.editor-tools button{font-size:12px;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:5px}
+.editor-tools button:hover{background:var(--canvas)}
+.editor-tools b{font:700 14px Arial,sans-serif}
+.editor-tools [data-format=red] b{color:var(--red);border-bottom:2px solid currentColor}
+#editor-value{font:inherit;display:block;outline:none;border:0;color:inherit;width:100%;padding:12px;line-height:1.8;resize:vertical;min-height:105px;max-height:48dvh}
+#editor-help{font-size:12px;line-height:1.7;color:var(--muted);margin:9px 0 26px}
+#editor-preview{border-radius:9px;background:var(--canvas);padding:14px;line-height:1.8;overflow-wrap:anywhere}
+#editor-preview.editor-history .changed{color:inherit}
+#editor-warning{margin:12px 0;font-size:13px;color:var(--red)}
+#editor-panel footer{border-top:1px solid var(--line);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#editor-panel footer button{padding:10px 0;font-size:14px;font-weight:550;border-radius:8px;flex:1;border:1px solid var(--line)}
+#editor-panel #editor-save{background:var(--editor-color);color:white;border-color:transparent;flex:1.55}
+html.is-editing .editing-field,html.is-editing .editing-field:hover{outline:2px solid var(--editor-color);outline-offset:3px;border-radius:3px}
+html.has-editor #toggle-edit{color:var(--editor-color);background:var(--accent)}
+@media(min-width:780px){html.has-editor .workspace{margin-right:var(--editor-width)}}
+@media(min-width:1001px){
+ html.has-editor .review-stage{grid-template-columns:minmax(206px,1fr) var(--device-width) minmax(214px,1fr);width:100%;min-width:calc(var(--device-width) + 472px);max-width:calc(var(--device-width) + 640px)}
+ html.has-editor .review-canvas{max-width:none}
+}
+@media(min-width:780px) and (max-width:1460px){
+ html.has-editor .sidebar{display:none}
+ html.has-editor .workspace{margin-left:0;padding-inline:20px}
+}
+@media(max-width:779px){
+ #editor-panel{width:min(94vw,355px);box-shadow:-8px 0 36px #17292f24}
+ #editor-panel header,#editor-panel footer{padding:14px 17px}
+ .editor-body{padding:18px 17px}
+ #editor-value{font-size:16px}
+}
+
 /* Review workspace */
 :root{--canvas:#f4f6f8;--ink:#18232c;--muted:#77828b;--line:#e3e8eb;--accent:#e2f6ec;--accent-ink:#08734d;--red:#d84740;--jade:#00835b}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -189,7 +234,24 @@ dialog textarea{background:#f7f9fa}dialog::backdrop{background:#17242f55}
 <body>
 <aside class="sidebar"><div class="sidebar-brand"><span class="brand-mark">P</span><div><b id="doc-title"></b><small>INTERACTIVE REVIEW</small></div></div><button class="change-entry" id="open-changes">变更记录 <span>↗</span></button><div class="review-search-box"><label for="review-search">搜索页面与规则</label><div><input id="review-search" type="search" placeholder="页面／批注关键词" autocomplete="off"><button id="search-clear" aria-label="清空搜索" hidden>×</button></div><p id="search-count" role="status" hidden></p></div><nav id="navigation" aria-label="页面目录"></nav><p class="sidebar-hint">界面编号与同号批注对应<br>点击两端互相定位</p></aside>
 <div class="workspace"><header class="toolbar"><div><small id="module-name"></small><h1 id="page-title"></h1></div><div class="toolbar-actions"><span id="save-status" role="status">本机暂存</span><button id="toggle-edit">编辑模式</button><button id="export-html">导出HTML</button></div></header><div class="states" id="states"></div><div class="mobile-switch"><button data-review-view="prototype" class="active">交互原型</button><button data-review-view="notes">模块批注</button></div><div id="review-canvas" class="review-canvas"><main id="review-stage" class="review-stage"><svg id="review-wires" class="review-wires" aria-hidden="true"></svg><div id="review-pins" class="review-pins" aria-label="界面区域编号"></div><div id="notes-left" class="notes notes-left"></div><section class="device-column"><div class="device"><div class="device-scroll" id="prototype" aria-label="交互原型"></div></div><p id="review-notice" class="review-notice"></p></section><div id="notes-right" class="notes notes-right"></div></main></div><main id="changes-view" hidden></main></div>
-<dialog id="editor-dialog"><form method="dialog"><header><h2>编辑内容</h2><button value="cancel" aria-label="关闭">×</button></header><label for="editor-value" id="editor-label"></label><textarea id="editor-value" rows="8"></textarea><p>支持 **重点加粗**；修改句子可用 [[red]]…[[/red]] 标红。</p><div class="dialog-actions"><button value="cancel">取消</button><button id="editor-save" type="button" class="primary">保存修改</button></div></form></dialog>
+<aside id="editor-panel" aria-labelledby="editor-title" hidden>
+  <header><h2 id="editor-title">编辑内容</h2><button id="editor-close" type="button" aria-label="关闭编辑侧栏">×</button></header>
+  <div class="editor-body">
+    <div class="editor-location"><small id="editor-path"></small><strong id="editor-subject"></strong></div>
+    <label id="editor-label" for="editor-value">编辑文字</label>
+    <div class="editor-input">
+      <div class="editor-tools">
+        <button type="button" data-format="bold" title="选中文字后加粗"><b>B</b> 加粗</button>
+        <button type="button" data-format="red" title="选中文字后标红"><b>A</b> 标红</button>
+      </div>
+      <textarea id="editor-value" rows="6" spellcheck="false" aria-describedby="editor-help"></textarea>
+    </div>
+    <p id="editor-help">选中文字即可加粗或标红。只标红本版改动的内容。</p>
+    <h3>效果预览</h3><div id="editor-preview"></div>
+    <p id="editor-warning" role="alert" hidden></p>
+  </div>
+  <footer><button type="button" id="editor-cancel">取消</button><button type="button" id="editor-save">保存修改</button></footer>
+</aside>
 <dialog id="conflict-dialog"><h2>这处内容有新修改</h2><p>选择要保留的版本，其他字段不会受影响。</p><div class="conflict-columns"><section><b>本次修改</b><pre id="conflict-local"></pre></section><section><b>文件中的修改</b><pre id="conflict-remote"></pre></section></div><div class="dialog-actions"><button id="keep-remote">保留文件版本</button><button id="keep-local" class="primary">保留本次修改</button></div></dialog>
 <div id="review-toast" role="status" hidden></div>
 <script id="review-source" type="application/json">{"documentId": "wechat-chat-fiction-demo-11", "title": "微信 · 聊天体验", "subtitle": "群聊交互评审", "device": {"width": 402, "height": 824}, "reviewNotice": "非官方交互示例 · 人物与对话均为虚构", "initialPage": "chat", "baselineLabel": "第二版", "fields": {"ui.group": "周末去看海", "ui.msg1": "周六去这儿看海，怎么样？", "ui.msg3": "好呀！几点集合？", "ui.msg4": "早上 8 点，老地方见！", "ui.msg5": "我带咖啡，谁要冰的？☕️", "ui.search": "查找聊天记录", "ui.mute": "消息免打扰", "ui.pin": "置顶聊天", "ui.send": "发送", "ui.retry": "重新发送", "ui.cancel": "取消", "ui.quote": "引用", "ui.title": "微信", "ui.listSearch": "搜索", "ui.members": "聊天信息", "page.list": "会话列表", "state.list.default": "会话列表", "state.list.draft": "有草稿", "note.find.title": "搜索会话", "note.find.0": "默认展示搜索框，点击后可输入群名或昵称。", "note.find.1": "清空关键词恢复全部会话。点搜索结果进入对应聊天。", "note.summary.title": "群聊摘要", "note.summary.0": "通常显示最新消息。[[red]]有未发送的文字时，优先显示红色「草稿」标记和草稿内容。[[/red]]", "note.summary.1": "点击整行打开群聊，恢复输入框中的草稿。", "note.summary.detail": "只输入空格不生成草稿。发送成功或主动清空后，恢复最后一条消息摘要。", "note.unread.title": "未读提醒", "note.unread.0": "未读数字显示在头像右上角。列表顶部和底栏显示未静音会话的未读总数。", "note.unread.1": "进入对应聊天后清除该会话未读。搜索和浏览列表不清除。", "page.chat": "群聊消息", "state.chat.default": "日常聊天", "state.chat.quote": "引用回复", "state.chat.failed": "发送失败", "note.title.title": "群聊标题", "note.title.0": "居中显示群名和群成员数。", "note.title.1": "点击左上角返回会话列表。点击右上角「···」进入聊天信息。", "note.picture.title": "图片消息", "note.picture.0": "缩略图按原图比例展示，头像旁显示发送者的群昵称。", "note.picture.1": "点击图片放大查看。再次点击关闭，回到原来的聊天位置。", "note.reply.title": "引用回复", "note.reply.0": "长按文字消息，选择「引用」。电脑端也可点击鼠标右键。", "note.reply.1": "[[red]]发送后，回复下方显示原消息的发送者和摘要。点击摘要定位原消息。[[/red]]", "note.reply.detail": "取消引用后保留已输入的文字，可以直接发送。若原消息已不存在，点击摘要提示「未找到原消息」。聊天位置和输入内容不变。", "note.composer.title": "消息输入框", "note.composer.0": "仅有空格时不显示发送按钮。输入有效文字后，点击「发送」或按回车发送。", "note.composer.1": "[[red]]带着未发送的文字返回时，将草稿保留在当前会话。[[/red]]", "note.composer.detail": "切换到其他会话不能带出这份草稿。发送后清空输入框，消息出现在聊天底部。", "note.retry.title": "发送失败", "note.retry.0": "发送失败的消息保留在原位，气泡左侧显示红色感叹号。", "note.retry.1": "[[red]]点击感叹号，确认重新发送。成功后移除失败标记，同一条消息只显示一次。[[/red]]", "note.retry.detail": "点「取消」后，原消息和失败标记都保留。可以再次点击感叹号重试。", "page.info": "聊天信息", "state.info.default": "群聊设置", "note.members.title": "群成员", "note.members.0": "成员头像下方显示群昵称。顶部人数与聊天页保持一致。", "note.lookup.title": "查找聊天记录", "note.lookup.0": "点击后进入当前群的聊天记录搜索页。取消搜索返回聊天信息。", "note.prefs.title": "消息与排序", "note.prefs.0": "开启后，列表中的群名旁显示静音图标。", "note.prefs.1": "开启后，该群移到列表顶部，背景变灰。关闭后恢复普通排序。", "page.search": "查找聊天记录", "state.search.default": "搜索结果", "state.search.empty": "无搜索结果", "note.scope.title": "查找范围", "note.scope.0": "只搜索当前群的文字消息。清空关键词后收起结果。", "note.scope.1": "没有匹配消息时显示搜索词和无结果提示。", "note.results.title": "命中消息", "note.results.0": "匹配的消息按时间从新到旧排列，关键词用绿色标出。", "note.results.1": "[[red]]点击结果回到群聊，滚动至命中消息并短暂高亮。[[/red]]", "note.results.detail": "多条消息包含同一个词时，按点击的那一条定位。引用摘要不作为独立消息参与搜索。", "change.img.type": "新增", "change.img.page": "群聊消息 → 图片", "change.img.summary": "点击图片放大，再点一次回到原来的聊天位置。", "change.prefs.type": "新增", "change.prefs.page": "聊天信息 → 群聊设置", "change.prefs.summary": "可单独设置消息免打扰和置顶聊天。", "change.scope.type": "变更", "change.scope.page": "查找聊天记录 → 结果列表", "change.scope.summary": "仅查当前群，按消息时间从新到旧展示。", "change.jump.type": "变更", "change.jump.page": "查找聊天记录 → 消息定位", "change.jump.summary": "点击搜索结果，回到群聊并高亮对应消息。", "change.retry.type": "变更", "change.retry.page": "群聊消息 → 发送失败", "change.retry.summary": "点击红色感叹号，确认后原位重发，避免重复显示。", "change.draft.type": "新增", "change.draft.page": "会话列表 → 草稿", "change.draft.summary": "返回列表时优先显示草稿，重新进入会话后恢复输入。", "change.reply.type": "新增", "change.reply.page": "群聊消息 → 引用回复", "change.reply.summary": "长按文字可以引用，点击回复下方的摘要定位原消息。", "state.chat.missing": "原消息失效", "ui.missing": "未找到原消息"}, "pages": [{"id": "list", "module": "01  消息", "titleKey": "page.list", "states": [{"id": "default", "labelKey": "state.list.default"}, {"id": "draft", "labelKey": "state.list.draft"}], "notes": [{"id": "find", "titleKey": "note.find.title", "selector": ".wx-list-search", "side": "left", "sections": [{"label": "展示", "key": "note.find.0"}, {"label": "交互", "key": "note.find.1"}]}, {"id": "summary", "titleKey": "note.summary.title", "selector": "[data-thread=\"0\"]", "side": "right", "sections": [{"label": "展示", "key": "note.summary.0"}, {"label": "进入群聊", "key": "note.summary.1"}], "detailsKey": "note.summary.detail"}, {"id": "unread", "titleKey": "note.unread.title", "selector": "[data-thread=\"1\"]", "side": "left", "sections": [{"label": "计数", "key": "note.unread.0"}, {"label": "清除", "key": "note.unread.1"}]}]}, {"id": "chat", "module": "01  消息", "titleKey": "page.chat", "states": [{"id": "default", "labelKey": "state.chat.default"}, {"id": "quote", "labelKey": "state.chat.quote"}, {"id": "failed", "labelKey": "state.chat.failed"}, {"id": "missing", "labelKey": "state.chat.missing"}], "notes": [{"id": "title", "titleKey": "note.title.title", "selector": ".wx-head", "side": "left", "sections": [{"label": "展示", "key": "note.title.0"}, {"label": "交互", "key": "note.title.1"}]}, {"id": "picture", "titleKey": "note.picture.title", "selector": ".wx-photo-row", "side": "right", "sections": [{"label": "展示", "key": "note.picture.0"}, {"label": "交互", "key": "note.picture.1"}]}, {"id": "reply", "titleKey": "note.reply.title", "selector": "[data-anchor=\"quote\"]", "side": "left", "sections": [{"label": "触发", "key": "note.reply.0"}, {"label": "展示", "key": "note.reply.1"}], "detailsKey": "note.reply.detail"}, {"id": "composer", "titleKey": "note.composer.title", "selector": ".wx-compose", "side": "right", "states": ["default", "quote", "missing"], "sections": [{"label": "发送", "key": "note.composer.0"}, {"label": "返回", "key": "note.composer.1"}], "detailsKey": "note.composer.detail"}, {"id": "retry", "titleKey": "note.retry.title", "selector": ".wx-retry-wrap", "side": "right", "states": ["failed"], "sections": [{"label": "展示", "key": "note.retry.0"}, {"label": "重试", "key": "note.retry.1"}], "detailsKey": "note.retry.detail"}]}, {"id": "info", "module": "02  群聊设置", "titleKey": "page.info", "states": [{"id": "default", "labelKey": "state.info.default"}], "notes": [{"id": "members", "titleKey": "note.members.title", "selector": ".wx-members", "side": "left", "sections": [{"label": "展示", "key": "note.members.0"}]}, {"id": "lookup", "titleKey": "note.lookup.title", "selector": "[data-act=\"records\"]", "side": "right", "sections": [{"label": "交互", "key": "note.lookup.0"}]}, {"id": "prefs", "titleKey": "note.prefs.title", "selector": ".wx-preferences", "side": "left", "sections": [{"label": "免打扰", "key": "note.prefs.0"}, {"label": "置顶", "key": "note.prefs.1"}]}]}, {"id": "search", "module": "02  群聊设置", "titleKey": "page.search", "states": [{"id": "default", "labelKey": "state.search.default"}, {"id": "empty", "labelKey": "state.search.empty"}], "notes": [{"id": "scope", "titleKey": "note.scope.title", "selector": ".wx-query", "side": "left", "sections": [{"label": "范围", "key": "note.scope.0"}, {"label": "无结果", "key": "note.scope.1"}]}, {"id": "results", "titleKey": "note.results.title", "selector": ".wx-results", "side": "right", "states": ["default"], "sections": [{"label": "排序", "key": "note.results.0"}, {"label": "交互", "key": "note.results.1"}], "detailsKey": "note.results.detail"}]}], "changes": [{"id": "v1", "title": "第一版", "date": "2025-04-01", "approved": true, "rows": []}, {"id": "v2", "title": "第二版", "date": "2025-04-08", "approved": true, "rows": [{"id": "img", "pageId": "chat", "noteId": "picture", "stateId": "default", "typeKey": "change.img.type", "pageKey": "change.img.page", "summaryKey": "change.img.summary"}, {"id": "prefs", "pageId": "info", "noteId": "prefs", "stateId": "default", "typeKey": "change.prefs.type", "pageKey": "change.prefs.page", "summaryKey": "change.prefs.summary"}, {"id": "scope", "pageId": "search", "noteId": "scope", "stateId": "default", "typeKey": "change.scope.type", "pageKey": "change.scope.page", "summaryKey": "change.scope.summary"}]}, {"id": "v3", "title": "第三版", "date": "2025-04-15", "approved": true, "rows": [{"id": "jump", "pageId": "search", "noteId": "results", "stateId": "default", "typeKey": "change.jump.type", "pageKey": "change.jump.page", "summaryKey": "change.jump.summary"}, {"id": "retry", "pageId": "chat", "noteId": "retry", "stateId": "failed", "typeKey": "change.retry.type", "pageKey": "change.retry.page", "summaryKey": "change.retry.summary"}, {"id": "draft", "pageId": "list", "noteId": "summary", "stateId": "draft", "typeKey": "change.draft.type", "pageKey": "change.draft.page", "summaryKey": "change.draft.summary"}, {"id": "reply", "pageId": "chat", "noteId": "reply", "stateId": "quote", "typeKey": "change.reply.type", "pageKey": "change.reply.page", "summaryKey": "change.reply.summary"}]}]}</script><script id="editor-seed" type="application/json">{"documentId": "wechat-chat-fiction-demo-11", "revision": 0, "entries": {}}</script>
@@ -423,7 +485,141 @@ $('#changes-view').addEventListener('click',e=>{
   if(version)document.getElementById('review-version-'+version.dataset.versionJump)?.scrollIntoView({block:'start'});
 });
 
-function showEditor(key){if(!(key in source.fields))return;selectedKey=key;selectedBaseRevision=pending[key]?.baseRevision??state.entries[key]?.revision??0;selectedPendingId=pending[key]?.id??null;$('#editor-label').textContent='修改这处文字；不改变已定布局和跳转。';$('#editor-value').value=value(key);$('#editor-dialog').showModal();$('#editor-value').focus()}
+// This sidebar edits one field at a time. Capture the revision when the field opens.
+const panel = $('#editor-panel'), input = $('#editor-value');
+let initialText = '', previousField = null;
+const hasDraft = () => !panel.hidden && input.value !== initialText;
+function editorPreview(){
+  $('#editor-preview').innerHTML = rich(input.value) || '<span>暂无内容</span>';
+  $('#editor-warning').hidden = true;
+}
+function warnEditor(message){
+  const warning = $('#editor-warning');
+  warning.textContent = message;
+  warning.hidden = false;
+  warning.scrollIntoView({block:'nearest'});
+  input.focus({preventScroll:true});
+}
+function closeEditor(){
+  panel.hidden = true;
+  document.documentElement.classList.remove('has-editor');
+  document.querySelectorAll('.editing-field').forEach(el=>el.classList.remove('editing-field'));
+  selectedKey = selectedPendingId = null;
+  initialText = input.value = '';
+  for(const id of ['editor-path','editor-subject','editor-preview','editor-warning']){
+    document.getElementById(id).textContent = '';
+  }
+  $('#editor-warning').hidden = true;
+  if(previousField?.isConnected) previousField.focus({preventScroll:true});
+  previousField = null;
+  scheduleMap();
+}
+function mayLeaveEditor(){
+  if(!hasDraft())return true;
+  warnEditor('这处文字还没保存。请先保存修改，或点「取消」放弃本次编辑。');
+  return false;
+}
+function showEditor(target){
+  const key = target.dataset.edit;
+  if(!(key in source.fields))return;
+  if(!panel.hidden && key===selectedKey){input.focus({preventScroll:true});return}
+  if(!mayLeaveEditor())return;
+  previousField?.classList.remove('editing-field');
+  previousField = target;
+  selectedKey = key;
+  selectedBaseRevision = pending[key]?.baseRevision ?? state.entries[key]?.revision ?? 0;
+  selectedPendingId = pending[key]?.id ?? null;
+  const card = target.closest('.callout'), row = target.closest('[data-change-index]');
+  let path = plain(value(pageDef().titleKey)) + ' / ' + ($('#states .active')?.textContent || '');
+  let subject = target.closest('#prototype')?'界面文案':target.closest('#states')?'页面状态':'页面标题';
+  let label = '编辑文字';
+  if(card){
+    activeNote = card.dataset.note;
+    syncSelection();
+    subject = '批注 ' + card.querySelector('.note-number').textContent + ' · ' + card.querySelector('h2').textContent;
+    label = target.closest('.note-section')?.querySelector('h3')?.textContent || (target.closest('details')?'完整规则':'批注标题');
+  }else if(row){
+    const version = row.closest('.change-version');
+    path = '变更记录 / ' + version.querySelector('h2').firstChild.textContent;
+    subject = row.querySelector('.change-page').textContent;
+    label = version.querySelectorAll('th')[target.closest('td').cellIndex].textContent;
+  }
+  $('#editor-path').textContent = path;
+  $('#editor-subject').textContent = subject;
+  $('#editor-label').textContent = label;
+  $('#editor-preview').classList.toggle('change-current',target.classList.contains('change-current'));
+  $('#editor-preview').classList.toggle('editor-history',!!target.closest('.change-version.historical'));
+  initialText = input.value = value(key);
+  editorPreview();
+  panel.hidden = false;
+  document.documentElement.classList.add('has-editor');
+  target.classList.add('editing-field');
+  panel.querySelector('.editor-body').scrollTop = 0;
+  input.focus({preventScroll:true});
+  requestAnimationFrame(()=>{
+    if(panel.hidden)return;
+    layoutMap();
+    if(row)target.scrollIntoView({block:'nearest',inline:'nearest'});
+    else {
+      revealHorizontal(card || target.closest('#prototype'));
+      if(card && innerWidth>=780)target.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+  });
+}
+function handleEditingClick(e){
+  if(!editing || panel.contains(e.target) || e.target.closest('#conflict-dialog'))return;
+  const field = e.target.closest('[data-edit]');
+  if(field?.dataset.edit){
+    e.preventDefault();e.stopImmediatePropagation();showEditor(field);return;
+  }
+  if(e.target.closest('#prototype')){e.preventDefault();e.stopImmediatePropagation();return}
+  if(panel.hidden)return;
+  if(!mayLeaveEditor()){e.preventDefault();e.stopImmediatePropagation();return}
+  closeEditor();
+}
+function saveEditor(){
+  if(panel.hidden)return;
+  if(hasDraft())setEdit(selectedKey,input.value);
+  closeEditor();
+}
+function formatSelection(kind){
+  const [left,right] = kind==='bold'?['**','**']:['[[red]]','[[/red]]'];
+  const text = input.value;
+  let a = input.selectionStart, b = input.selectionEnd;
+  if(a===b){warnEditor('请先在编辑框里选中要设置格式的文字。');return}
+  let chunk = text.slice(a,b);
+  if(chunk.startsWith(left) && chunk.endsWith(right) && chunk.length>=left.length+right.length){
+    chunk = chunk.slice(left.length,chunk.length-right.length);
+  }else if(text.slice(0,a).endsWith(left) && text.slice(b).startsWith(right)){
+    a-=left.length;b+=right.length;
+  }else chunk = left+chunk+right;
+  input.setRangeText(chunk,a,b,'select');
+  input.focus({preventScroll:true});editorPreview();
+}
+input.addEventListener('input',editorPreview);
+panel.querySelectorAll('[data-format]').forEach(button=>{
+  button.onclick=()=>formatSelection(button.dataset.format);
+});
+$('#editor-save').onclick=saveEditor;
+$('#editor-cancel').onclick=closeEditor;
+$('#editor-close').onclick=()=>{if(mayLeaveEditor())closeEditor()};
+window.addEventListener('keydown',e=>{
+  if(panel.hidden || e.isComposing || $('#conflict-dialog').open)return;
+  if(!panel.contains(e.target) && e.key==='Enter'){
+    if(!mayLeaveEditor()){e.preventDefault();e.stopImmediatePropagation();return}
+    closeEditor();
+  }
+  if(e.key==='Escape'){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(mayLeaveEditor())closeEditor();
+  }else if(e.key==='Enter' && (e.ctrlKey || e.metaKey)){
+    e.preventDefault();e.stopImmediatePropagation();saveEditor();
+  }
+},true);
+window.addEventListener('beforeunload',e=>{
+  if(hasDraft()){e.preventDefault();e.returnValue=''}
+});
+
 function setEdit(key,text){const previous=pending[key],current=state.entries[key];pending[key]={key,value:text,baseRevision:previous?.baseRevision??selectedBaseRevision,id:client+'-'+Date.now()+'-'+Math.random(),at:Date.now()};if(current?.value===text)delete pending[key];persist();refresh({prototype:key.startsWith('ui.')});clearTimeout(editTimer);editTimer=setTimeout(flush,350)}
 function mergeRemote(remote){
  if(remote.documentId!==source.documentId)throw Error('文档不匹配');
@@ -459,18 +655,19 @@ function exportHTML(){
  const outputState=copy(state);outputState.pending=copy(pending);
  const doc=document.documentElement.cloneNode(true);doc.querySelector('#editor-seed').textContent=JSON.stringify(outputState).replace(/</g,'\\u003c');
  const config=copy(source);doc.querySelector('#review-source').textContent=JSON.stringify(config).replace(/</g,'\\u003c');
- doc.querySelectorAll('dialog[open]').forEach(el=>el.removeAttribute('open'));doc.classList.remove('is-editing');
+ doc.querySelectorAll('dialog[open]').forEach(el=>el.removeAttribute('open'));doc.classList.remove('is-editing','has-editor');
+ doc.querySelector('#editor-panel').hidden=true;doc.querySelectorAll('.editing-field').forEach(el=>el.classList.remove('editing-field'));
  const blob=new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=source.title.replace(/[<>:"/\\|?*]/g,'-')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('已导出包含当前修改的HTML');
 }
 function start(){
- $('#toggle-edit').textContent='编辑模式';document.documentElement.classList.remove('is-editing');
+ $('#toggle-edit').textContent='编辑模式';document.documentElement.classList.remove('is-editing','has-editor');
  document.documentElement.style.setProperty('--device-width',source.device.width+'px');document.documentElement.style.setProperty('--device-height',source.device.height+'px');$('#review-notice').textContent=source.reviewNotice||'';
  wireReviewMap();
  const params=new URLSearchParams(location.search),id=params.get('page');if(id==='changes')openChanges();else go(source.pages.some(p=>p.id===id)?id:source.initialPage,params.get('state')||'default',{replace:true});
  if(recovery.length)showConflict();else finishRecovery();pull();setInterval(pull,3500);status();
 }
 // Capture editing before any prototype event can fire. Only stable text fields are editable.
-window.addEventListener('click',e=>{if(!editing)return;const target=e.target.closest('[data-edit]');if(target?.dataset.edit){e.preventDefault();e.stopImmediatePropagation();showEditor(target.dataset.edit);return}if(e.target.closest('#prototype')){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.addEventListener('click',handleEditingClick,true);
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-review-page]');if(p)return go(p.dataset.reviewPage);
  const s=e.target.closest('[data-review-state]');if(s)return go(route.page,s.dataset.reviewState,{replace:true,context:route.context});
@@ -482,7 +679,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{const card=e.target.closest('.callout');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focusNote(card.dataset.note)}});
 $('#toggle-edit').onclick=()=>{editing=!editing;document.documentElement.classList.toggle('is-editing',editing);$('#toggle-edit').textContent=editing?'完成编辑':'编辑模式'};
-$('#editor-save').onclick=()=>{setEdit(selectedKey,$('#editor-value').value);$('#editor-dialog').close()};
+
 $('#open-changes').onclick=()=>openChanges();$('#export-html').onclick=exportHTML;
 $('#keep-local').onclick=()=>resolveConflict(true);$('#keep-remote').onclick=()=>resolveConflict(false);
 $('#conflict-dialog').addEventListener('cancel',e=>e.preventDefault());
