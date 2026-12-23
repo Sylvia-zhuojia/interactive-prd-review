@@ -1,4 +1,5 @@
 """Check the template and the distributed offline example without modifying either."""
+import base64
 import copy
 import importlib.util
 import json
@@ -41,11 +42,17 @@ class ReviewTests(unittest.TestCase):
         cls.html = (cls.project / 'review.html').read_text(encoding='utf-8')
 
     def test_example_is_reproducible_and_has_no_edits(self):
-        self.assertEqual(self.html, (ROOT / 'examples' / 'workshop.html').read_text(encoding='utf-8'))
+        self.assertEqual(self.html, (ROOT / 'examples' / 'wechat.html').read_text(encoding='utf-8'))
         self.assertEqual(embedded(self.html, 'editor-seed'), {
             'documentId': self.source['documentId'], 'revision': 0, 'entries': {}})
         self.assertEqual(embedded(self.html, 'review-source'), self.source)
-        self.assertNotRegex(self.html, r'<(?:script|img|iframe|link)\b[^>]*(?:src|href)=')
+        self.assertNotRegex(self.html, r'<(?:script|img|iframe|link)\b[^>]*(?:src|href)=["\x27]https?://')
+
+    def test_embedded_photos_are_the_reviewed_assets(self):
+        photos = re.findall(r'data:image/jpeg;base64,([a-zA-Z0-9+/=]+)', self.html)
+        self.assertEqual(len(photos), 9)
+        self.assertEqual({base64.b64decode(data, validate=True) for data in photos},
+                         {path.read_bytes() for path in (ROOT / 'examples' / 'assets').glob('*.jpg')})
 
     def test_new_project_starts_empty_and_rejects_overwrite(self):
         target = Path(self.temp.name) / 'blank'
@@ -66,7 +73,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_broken_links_are_rejected(self):
         for patch in [{'pageId': 'removed'}, {'stateId': 'missing'}, {'noteId': 'missing'},
-                      {'noteId': 'past-list', 'context': 'active'}, {'summaryKey': 'missing'}]:
+                      {'stateId': 'quote'}, {'summaryKey': 'missing'}]:
             with self.subTest(patch=patch):
                 source = copy.deepcopy(self.source)
                 row = next(r for r in source['changes'][-1]['rows'] if r['id'] == 'retry')
@@ -95,7 +102,7 @@ class ReviewTests(unittest.TestCase):
 const assert = require('assert').strict;
 const source = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const $ = () => ({addEventListener() {}});
-const edits = {'change.retry.summary': '保留筛选条件'};
+const edits = {'change.retry.summary': '点击感叹号后重发'};
 const value = k => edits[k] ?? source.fields[k];
 const plain = s => s;
 const matches = (s, words) => words.every(w => s.includes(w));
@@ -104,8 +111,8 @@ const snippet = s => s;
 const before = JSON.stringify(source);
 const versions = orderedChanges();
 assert.deepEqual(versions.map(v => v.id), ['v3', 'v2', 'v1']);
-assert.deepEqual(versions[0].rows.map(r => r.id), ['retry', 'card', 'memo', 'empty-name']);
-assert.equal(searchChanges(['第三版', '保留筛选条件'])[0].row.id, 'retry');
+assert.deepEqual(versions[0].rows.map(r => r.id), ['draft', 'reply', 'retry', 'jump']);
+assert.equal(searchChanges(['第三版', '点击感叹号后重发'])[0].row.id, 'retry');
 assert.equal(searchChanges(['初版评审稿'])[0].versionIndex, 2);
 assert.equal(JSON.stringify(source), before);
 source.changes[1].date = source.changes[2].date;

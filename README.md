@@ -1,33 +1,47 @@
 # 交互式 PRD 评审 · Interactive PRD Review
 
-把**能点击的原型、写给研发的批注、每一版的变更记录**放在同一个 HTML 里。适合产品经理在会上演示，设计师核对状态，研发和测试按页面查规则。
+把**能点击的原型、写给研发的批注、每一版的变更记录**放在同一个 HTML 里。产品经理在会上演示，设计师核对状态，研发和测试按页面查规则。
 
-[查看示例文件](examples/workshop.html) · [安装与使用](#安装与使用) · [批注怎么写](skills/interactive-prd-review/references/annotation-writing.md) · [变更表规范](skills/interactive-prd-review/references/change-log.md) · [MIT](LICENSE)
+[下载微信聊天示例](https://github.com/Sylvia-zhuojia/interactive-prd-review/releases/latest/download/wechat.html) · [下载 Skill](https://github.com/Sylvia-zhuojia/interactive-prd-review/releases/latest/download/interactive-prd-review.zip) · [安装与使用](#安装与使用) · [批注写法](skills/interactive-prd-review/references/annotation-writing.md) · [变更表规范](skills/interactive-prd-review/references/change-log.md)
 
-![周末手作预约评审。中间是可操作原型，左右的同号批注通过连线指向分类、场次卡片和预约按钮](docs/images/overview.png)
+![微信聊天交互示例，原型中央展示周末去看海群的照片和引用回复，两侧同号批注与组件连线](docs/images/overview.png)
+
+> 这是参照微信 iOS 端设计的非官方交互示例。聊天人物、对话和版本记录均为虚构，头像和照片由 AI 生成。无需登录，消息只在本地模拟。示例与微信或腾讯没有隶属或合作关系。
 
 ## 我们为什么做这个项目
 
-评审时，大家很容易在同一个按钮上问出三个问题。点哪里能进？什么情况下不能点？这一版改了哪条规则？
+评审一条群聊回复，产品经理需要演示长按哪里，研发要知道点击引用后怎么定位，测试还得确认原消息消失时用户会看到什么。我们希望大家打开同一个页面就能核对这些细节。
 
-我们把反复用到的评审方法整理成了一个 Codex Skill。它带着一套批注写法、一份能运行的 HTML 模板和一个可复现的示例。产品经理可以带着设计稿和会议结论开始，也可以在已有评审上继续改。
+于是我们把日常评审方法做成了一个 Codex Skill，附上批注写法、可编辑的 HTML 模板和可复现的完整示例。可以从设计稿和会议结论开始，也可以在已有评审上继续改。
 
-**先试一分钟。** 在仓库的 Releases 下载 `workshop.html`，或打开[示例源码](examples/workshop.html)并选择 **Download raw file**。保存到本地，用浏览器打开就能操作。示例中的课程、文案和版本均为虚构，预约只在页面里演示。
+## 一分钟体验群聊评审
 
-| 想核对什么 | 在示例里这样试 |
-| --- | --- |
-| 点击范围 | 点原型旁的 **2**，再点右侧同号批注。界面区域、连线和批注会一起高亮。点击陶杯图片也能进入填写页。 |
-| 输入与返回 | 姓名只填空格，确认按钮保持置灰。填入虚构昵称和备注，返回列表再进入，输入仍在。 |
-| 折叠规则 | 在左上角搜 **延迟响应**，按回车。原型会切到对应分类，展开批注并标出命中词。 |
-| 版本差异 | 搜 **第三版 加载失败**，先看命中的变更行，再点「预约列表 → 加载失败」，直接进入能点「重试」的状态。 |
+下载 [wechat.html](https://github.com/Sylvia-zhuojia/interactive-prd-review/releases/latest/download/wechat.html)，用浏览器打开。演示覆盖会话列表、群聊消息、聊天信息和聊天记录搜索。语音、通讯录等外围入口只用于展示。
 
-## 让研发找到规则
+| 在哪里试 | 怎么操作 | 能核对什么 |
+| --- | --- | --- |
+| 群聊消息 | 点原型旁的 **2**，再点同号批注。点海边照片放大，再点一次关闭。 | 编号、连线和批注一起高亮。关闭图片后保留聊天位置。 |
+| 引用回复 | 长按「好呀！几点集合？」或点击鼠标右键，选「引用」，输入文字并发送。 | 点击气泡下方的摘要，定位到原消息。 |
+| 会话列表 | 输入文字后直接返回列表，再点「周末去看海」。 | 群聊摘要优先显示草稿，重新进入时恢复输入。 |
+| 聊天信息 | 点群聊右上角的「···」，选「查找聊天记录」，输入「点」。 | 结果按时间倒序。点击任一结果，高亮对应的那条消息。 |
+| 变更记录 | 在评审左上角搜「第三版 发送失败」，点命中行的页面名。 | 直达失败状态。点击红色感叹号，确认重发后原消息只显示一次。 |
 
-界面编号贴着对应组件，两侧用同号批注写明展示、操作和判断条件。一个组件只占一个编号。切换分类或状态时，批注跟着界面变化。小屏可在原型和批注间切换。
+<details>
+<summary>查看会话列表与引用回复</summary>
 
-例如，预约列表要处理延迟返回的请求。写成「点击重试只刷新当前分类。若此时切换分类，上一分类的延迟响应不能覆盖当前列表」，研发知道如何处理，测试也能复现这个场景。
+![会话列表中的草稿摘要、群头像、未读数和同号批注](docs/images/list.png)
 
-![搜索延迟响应后，左侧显示命中摘要，右侧自动展开完整规则并定位关键词](docs/images/search.png)
+![引用回复状态，引用内容列在输入框下方，编辑中的消息可以发送](docs/images/quote.png)
+
+</details>
+
+## 从关键词找到具体规则
+
+试试在评审页左上角输入 **原消息已不存在**，按回车。页面会打开群聊，展开第 3 条批注，标出折叠内容中的关键词。手机原型内的搜索则只查群内消息。
+
+一个组件只占一个编号。切换状态时，批注跟着界面变化。小屏可在原型和批注间切换。
+
+![搜索原消息已不存在，左侧显示命中摘要，批注展开后标出具体规则](docs/images/search.png)
 
 ## 让变更记录能回到现场
 
@@ -59,7 +73,7 @@
 
 新建评审时，可以直接这样说。
 
-> 用 $interactive-prd-review 把这份预约需求和定稿图做成可编辑的 HTML。把列表、填写、提交成功串起来，补空列表和加载失败。标出点击区域，批注写清可操作条件、返回路径和重试结果。涉及费用或权限的未定规则先集中问我。
+> 用 $interactive-prd-review 把这份群聊需求和定稿图做成可编辑的 HTML。串起会话列表、群聊和查找聊天记录。把引用回复、草稿恢复和失败重试写在对应组件旁。涉及隐私或不可逆操作的未定规则，先集中问我。
 
 迭代时，分开确认页面和变更表。
 
@@ -72,7 +86,7 @@
 下载或克隆仓库，在仓库根目录运行以下命令。生成和保存只需 Python 3.9 及以上版本的标准库。
 
 ```bash
-python3 skills/interactive-prd-review/scripts/new_review.py ./my-review --title "预约流程评审"
+python3 skills/interactive-prd-review/scripts/new_review.py ./my-review --title "产品功能评审"
 python3 my-review/build.py --check
 python3 my-review/serve.py --port 4190
 ```
@@ -86,7 +100,7 @@ python3 my-review/serve.py --port 4190
 | 画面样式及局部素材 | `style.css`，可按需新增 `assets/` |
 | 现场修改及保存历史 | `editor-state.json` 和首次保存后生成的 `editor-history.jsonl` |
 
-模板自带通用预约示例。改成自己的项目时，替换示例页面和数据，保留已有字段的稳定标识。详见[流程与状态核对](skills/interactive-prd-review/references/interaction-and-coverage.md)和[编辑与保存](skills/interactive-prd-review/references/persistence-and-starter.md)。
+通用模板自带一个精简表单。微信示例的页面和样式独立维护，另见 [examples](examples)。改成自己的项目时，替换示例页面和数据，保留已有字段的稳定标识。详见[流程与状态核对](skills/interactive-prd-review/references/interaction-and-coverage.md)和[编辑与保存](skills/interactive-prd-review/references/persistence-and-starter.md)。
 
 ### 复现示例与运行检查
 
@@ -95,10 +109,10 @@ python3 examples/make_demo.py
 python3 -m unittest discover -s tests -v
 ```
 
-如果本机装有 Node.js，检查会额外验证版本排序与搜索。脚本从模板和虚构数据生成 `examples/workshop.html`。插图用 CSS 绘制。截图取自这份可运行的示例，仓库不依赖外部图片服务。
+如果本机装有 Node.js，检查会额外验证版本排序与搜索。生成脚本使用 [页面与批注](examples/wechat.json)、[交互代码](examples/wechat.js)、[样式](examples/wechat.css)和[虚构素材](examples/assets)生成 [wechat.html](examples/wechat.html)。截图取自这份可运行的示例。素材已内嵌，离线打开也可使用。
 
 ## 公开分享前
 
 导出文件会带上原型、内嵌素材、规则和编辑数据。**导出不会自动脱敏。** 对外展示时请从空项目构造虚构示例，检查 HTML 源码、截图、图像元数据和提交记录。把真实评审目录、浏览器缓存、草稿和修改历史留在自己的工作区。
 
-本项目采用 [MIT 许可](LICENSE)。欢迎提交改进建议和可复现的虚构示例。
+本项目自写代码和文档采用 [MIT 许可](LICENSE)。微信及 WeChat 名称和相关商标归各自权利人所有。欢迎提交改进建议和可复现的虚构示例。
