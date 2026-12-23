@@ -54,6 +54,7 @@ dialog textarea{background:#f7f9fa}dialog::backdrop{background:#17242f55}
 .wx-back i{font-style:normal;font-size:13px;background:#ddd;min-width:23px;text-align:center;border-radius:20px;line-height:21px}
 .wx-flow,.wx-threads,.wx-results,.wx-info-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
 .wx-flow{padding:15px 0 4px}
+.wx-hint{position:absolute;bottom:108px;left:50%;transform:translateX(-50%);z-index:5;background:#191919e8;color:white;padding:11px 17px;font-size:14px;line-height:20px;border-radius:8px;pointer-events:none;white-space:nowrap}
 .wx-flow>time{display:block;font-size:12px;line-height:18px;color:#969696;text-align:center;margin-bottom:14px}
 .wx-row{display:flex;gap:11px;align-items:flex-start;padding:0 13px;margin-bottom:16px}
 .wx-face{display:block;width:41px;height:41px;object-fit:cover;border-radius:5px;flex:none}

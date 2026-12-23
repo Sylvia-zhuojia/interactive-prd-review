@@ -1,4 +1,4 @@
 interface:
   display_name: "交互式 PRD 评审"
-  short_description: "生成可编辑的 HTML 评审，支持界面编号与批注双向定位、全文搜索和版本变更表"
-  default_prompt: "请用 $interactive-prd-review 制作或维护 HTML 评审，让界面编号与两侧批注连线对应、可双向定位，支持全文搜索，按页面整理已确认的版本变更。"
+  short_description: "把原型和规则放在同一页，让研发直查边界情况和版本改动"
+  default_prompt: "请用 $interactive-prd-review 制作或更新交互式 HTML 评审。界面编号和两侧同号批注连线对应，支持双向定位和全文搜索。把正常流程、边界情况与恢复方式写在对应组件旁，演示关键分支，保留已保存的编辑。变更表只写已确认的记录。"

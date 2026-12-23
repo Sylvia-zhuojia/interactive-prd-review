@@ -120,9 +120,16 @@
   PRD.register('chat',()=>{
     enter();
     const back=tap('home','返回会话列表',icon('back',23)+(counts()?'<i>'+counts()+'</i>':''),'wx-back');
-    const list=all();
+    // Model an unavailable target without losing the saved quote or editing the source.
+    const list=current().state==='missing'?all().filter(m=>m.id!=='c'):all();
     if(failed)list.push({id:'failure',from:2,text:'帮我带一杯冰美式！',failed:true});
-    requestAnimationFrame(()=>{updateSend();if(failed||sent().length||quote)scrollEnd()});
+    requestAnimationFrame(()=>{
+      updateSend();
+      if(current().state==='missing'){
+        const box=$('.wx-flow'),row=$('[data-anchor="quote"]');
+        if(box&&row)box.scrollTop+=row.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight/2;
+      }else if(failed||sent().length||quote)scrollEnd();
+    });
     return screen(bar(groupTitle(),back,tap('info','聊天信息',icon('more',26)))+
       `<div class="wx-flow"><time>上午 9:36</time>${list.map(message).join('')}</div>${compose()}`,'wx-chat');
   });
@@ -158,7 +165,16 @@
   }
   function show(id){
     const row=[...root.querySelectorAll('[data-row]')].find(el=>el.dataset.row===id);
-    if(!row)return PRD.notify('未找到原消息');
+    if(!row){
+      const hint=document.createElement('div');
+      hint.className='wx-hint';
+      hint.setAttribute('role','status');
+      hint.textContent=value('ui.missing');
+      $('.wx-hint')?.remove();
+      $('.wx').append(hint);
+      setTimeout(()=>hint.remove(),2200);
+      return;
+    }
     const box=$('.wx-flow');
     box.scrollTop+=row.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight/3;
     row.animate([{backgroundColor:'#b7b7b7'},{backgroundColor:'#d8d8d8',offset:.6},{backgroundColor:'transparent'}],{duration:1550});
